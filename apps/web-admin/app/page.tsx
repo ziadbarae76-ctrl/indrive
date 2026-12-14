@@ -60,7 +60,7 @@ export default async function DashboardPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              الإيرادات (المكتمфة)
+              الإيرادات (المكتملة)
             </CardTitle>
           </CardHeader>
           <CardContent>
