@@ -99,7 +99,7 @@ const MapView = forwardRef<MapViewHandle, Props>((props, ref) => {
     return (
       <View style={[styles.container, styles.center, style]}>
         <ActivityIndicator size="large" color="#007AFF" />
-        <Text style={styles.loadingText}>Загрузка карты...</Text>
+        <Text style={styles.loadingText}>جاري تحميل الخريطة...</Text>
       </View>
     );
   }
@@ -165,7 +165,7 @@ const MapView = forwardRef<MapViewHandle, Props>((props, ref) => {
   // Fallback
   return (
     <View style={[styles.container, styles.center, style]}>
-      <Text style={styles.errorText}>Провайдер карт не настроен</Text>
+      <Text style={styles.errorText}>مزود الخرائط غير مضبوط</Text>
     </View>
   );
 });
@@ -293,7 +293,7 @@ function YandexMapView(props: YandexMapProps) {
       {!webViewLoaded && (
         <View style={[styles.container, styles.center, StyleSheet.absoluteFill]}>
           <ActivityIndicator size="large" color="#FC3F1D" />
-          <Text style={styles.loadingText}>Загрузка Яндекс Карт...</Text>
+          <Text style={styles.loadingText}>جاري تحميل الخرائط...</Text>
         </View>
       )}
       <WebView

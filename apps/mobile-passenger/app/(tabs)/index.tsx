@@ -9,8 +9,8 @@ import { useAuth } from "../../context/AuthContext";
 import { createRide, type Point } from "../../lib/api";
 import { RideMap } from "../../components/RideMap";
 
-const MOSCOW_CENTER: Point = { lat: 55.7558, lng: 37.6173, address: "Москва, центр" };
-const MOSCOW_NORTH: Point = { lat: 55.76, lng: 37.62, address: "Москва, север" };
+const MOSCOW_CENTER: Point = { lat: 55.7558, lng: 37.6173, address: "الدار البيضاء، الوسط" };
+const MOSCOW_NORTH: Point = { lat: 55.76, lng: 37.62, address: "الدار البيضاء، شمال" };
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -37,8 +37,8 @@ export default function HomeScreen() {
       router.push(`/ride/${ride.id}`);
     } catch (e) {
       Alert.alert(
-        "Ошибка",
-        e instanceof Error ? e.message : "Не удалось создать поездку"
+        "خطأ",
+        e instanceof Error ? e.message : "فشل إنشاء الرحلة"
       );
     } finally {
       setLoading(false);
@@ -60,7 +60,7 @@ export default function HomeScreen() {
 
       {/* Bottom card for creating ride */}
       <Card style={styles.bottomCard}>
-        <Text style={styles.cardTitle}>Новая поездка</Text>
+        <Text style={styles.cardTitle}>رحلة جديدة</Text>
         <View style={styles.routeInfo}>
           <View style={styles.routeRow}>
             <View style={[styles.dot, { backgroundColor: "#16a34a" }]} />
@@ -77,7 +77,7 @@ export default function HomeScreen() {
           </View>
         </View>
         <Button
-          title={loading ? "Создаём..." : "Найти водителя"}
+          title={loading ? "جاري الإنشاء..." : "ابحث عن سائق"}
           onPress={handleCreateRide}
           variant="primary"
           disabled={loading}

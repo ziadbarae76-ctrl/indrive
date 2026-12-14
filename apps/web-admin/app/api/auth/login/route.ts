@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
 
     if (!email || !password) {
       return NextResponse.json(
-        { error: "Email и пароль обязательны" },
+        { error: "Email وكلمة السر مطلوبان" },
         { status: 400 }
       );
     }
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
     if (!res.ok) {
       return NextResponse.json(
-        { error: data.error ?? "Неверные учётные данные" },
+        { error: data.error ?? "بيانات الدخول غير صحيحة" },
         { status: res.status }
       );
     }
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
 
     if (!access_token) {
       return NextResponse.json(
-        { error: "Не удалось получить токен" },
+        { error: "فشل الحصول على الرمز" },
         { status: 500 }
       );
     }
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Login error:", error);
     return NextResponse.json(
-      { error: "Ошибка авторизации" },
+      { error: "خطأ авторمنации" },
       { status: 500 }
     );
   }

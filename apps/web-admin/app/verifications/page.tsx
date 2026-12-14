@@ -38,8 +38,8 @@ export default async function VerificationsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Верификация водителей</h1>
-        <Badge variant="outline">{verifications.length} заявок</Badge>
+        <h1 className="text-2xl font-bold">توثيق السائقين</h1>
+        <Badge variant="outline">{verifications.length} طلبات</Badge>
       </div>
 
       {/* Stats */}
@@ -47,7 +47,7 @@ export default async function VerificationsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-yellow-600">
-              Ожидают проверки
+              في انتظار الفحص
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -57,7 +57,7 @@ export default async function VerificationsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-green-600">
-              Одобрено
+              موافق عليه
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -67,7 +67,7 @@ export default async function VerificationsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-red-600">
-              Отклонено
+              مرفوض
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -79,15 +79,15 @@ export default async function VerificationsPage() {
       {/* Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Заявки на верификацию</CardTitle>
+          <CardTitle>طلبات التوثيق</CardTitle>
         </CardHeader>
         <CardContent>
           {verifications.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Нет заявок на верификацию.
+              لا طلبات توثيق.
               <br />
               <span className="text-xs">
-                Убедитесь, что ADMIN_JWT установлен и User API доступен.
+                تأكد أن ADMIN_JWT مضبوط و User API متاح.
               </span>
             </p>
           ) : (
@@ -95,12 +95,12 @@ export default async function VerificationsPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>ID</TableHead>
-                  <TableHead>Пользователь</TableHead>
-                  <TableHead>Права</TableHead>
-                  <TableHead>Авто</TableHead>
-                  <TableHead>Документы</TableHead>
-                  <TableHead>Статус</TableHead>
-                  <TableHead>Дата</TableHead>
+                  <TableHead>مستخدم</TableHead>
+                  <TableHead>الرخصة</TableHead>
+                  <TableHead>سيارة</TableHead>
+                  <TableHead>الوثائق</TableHead>
+                  <TableHead>الحالة</TableHead>
+                  <TableHead>التاريخ</TableHead>
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
@@ -125,7 +125,7 @@ export default async function VerificationsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline">
-                        {v.documents?.length ?? 0} док.
+                        {v.documents?.length ?? 0} وث.
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -141,7 +141,7 @@ export default async function VerificationsPage() {
                         href={`/verifications/${v.id}`}
                         className="text-primary hover:underline text-sm"
                       >
-                        Открыть
+                        فتح
                       </Link>
                     </TableCell>
                   </TableRow>

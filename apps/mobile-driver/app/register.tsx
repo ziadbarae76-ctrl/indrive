@@ -18,11 +18,11 @@ export default function RegisterScreen() {
   const handleRegister = async () => {
     setError("");
     if (!email.trim() || !password) {
-      setError("Введите email и пароль");
+      setError("أدخل email وكلمة السر");
       return;
     }
     if (password.length < 8) {
-      setError("Пароль не менее 8 символов");
+      setError("كلمة السر 8 أحرف على الأقل");
       return;
     }
     setLoading(true);
@@ -30,9 +30,9 @@ export default function RegisterScreen() {
       await register(email.trim(), password);
       router.replace("/(tabs)");
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Ошибка регистрации";
+      const msg = e instanceof Error ? e.message : "خطأ في التسجيل";
       setError(msg);
-      Alert.alert("Ошибка", msg);
+      Alert.alert("خطأ", msg);
     } finally {
       setLoading(false);
     }
@@ -44,8 +44,8 @@ export default function RegisterScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Регистрация водителя</Text>
-        <Text style={styles.subtitle}>Водитель</Text>
+        <Text style={styles.title}>تسجيل السائق</Text>
+        <Text style={styles.subtitle}>سائق</Text>
       </View>
 
       <Card style={styles.card}>
@@ -58,7 +58,7 @@ export default function RegisterScreen() {
           autoCapitalize="none"
         />
         <Input
-          label="Пароль (мин. 8 символов)"
+          label="كلمة السر (8 أحرف على الأقل)"
           placeholder="••••••••"
           value={password}
           onChangeText={setPassword}
@@ -66,13 +66,13 @@ export default function RegisterScreen() {
         />
         {error ? <Text style={styles.errorText}>{error}</Text> : null}
         <Button
-          title={loading ? "Регистрация..." : "Зарегистрироваться"}
+          title={loading ? "جاري التسجيل..." : "تسجيل"}
           onPress={handleRegister}
           variant="primary"
           disabled={loading}
         />
         <Button
-          title="Назад к входу"
+          title="رجوع للدخول"
           onPress={() => router.back()}
           variant="outline"
           style={styles.backBtn}

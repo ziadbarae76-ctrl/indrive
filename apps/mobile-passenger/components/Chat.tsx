@@ -22,7 +22,7 @@ type Props = {
   otherUserName?: string;
 };
 
-export function Chat({ rideId, userId, token, otherUserName = "Водитель" }: Props) {
+export function Chat({ rideId, userId, token, otherUserName = "سائق" }: Props) {
   const { messages, isConnected, isLoading, sendMessage } = useChat(rideId, userId, token);
   const [inputText, setInputText] = useState("");
   const flatListRef = useRef<FlatList>(null);
@@ -72,7 +72,7 @@ export function Chat({ rideId, userId, token, otherUserName = "Водитель"
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#2563eb" />
-        <Text style={styles.loadingText}>Загрузка чата...</Text>
+        <Text style={styles.loadingText}>جاري تحميل المحادثة...</Text>
       </View>
     );
   }
@@ -87,7 +87,7 @@ export function Chat({ rideId, userId, token, otherUserName = "Водитель"
       <View style={[styles.statusBar, isConnected ? styles.statusConnected : styles.statusDisconnected]}>
         <View style={[styles.statusDot, isConnected ? styles.dotConnected : styles.dotDisconnected]} />
         <Text style={styles.statusText}>
-          {isConnected ? "Чат подключён" : "Подключение..."}
+          {isConnected ? "تم اتصال المحادثة" : "جاري الاتصال..."}
         </Text>
       </View>
 
@@ -102,7 +102,7 @@ export function Chat({ rideId, userId, token, otherUserName = "Водитель"
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyIcon}>💬</Text>
-            <Text style={styles.emptyText}>Начните диалог с водителем</Text>
+            <Text style={styles.emptyText}>ابدأ الحديث مع السائق</Text>
           </View>
         }
       />
@@ -113,7 +113,7 @@ export function Chat({ rideId, userId, token, otherUserName = "Водитель"
           style={styles.input}
           value={inputText}
           onChangeText={setInputText}
-          placeholder="Сообщение..."
+          placeholder="رسالة..."
           placeholderTextColor="#94a3b8"
           multiline
           maxLength={500}

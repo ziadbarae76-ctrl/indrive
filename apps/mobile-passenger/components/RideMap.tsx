@@ -52,7 +52,7 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
           const newFrom: Point = {
             lat: location.coords.latitude,
             lng: location.coords.longitude,
-            address: "Моё местоположение",
+            address: "موقعي",
           };
           onFromChange(newFrom);
           setRegion({
@@ -130,10 +130,10 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
       {selectionMode && (
         <View style={styles.selectionBanner}>
           <Text style={styles.selectionText}>
-            Нажмите на карту, чтобы выбрать {selectionMode === "from" ? "точку отправления" : "точку назначения"}
+            اضغط على الخريطة لاختيار {selectionMode === "from" ? "نقطة الانطلاق" : "نقطة الوصول"}
           </Text>
           <TouchableOpacity onPress={() => setSelectionMode(null)}>
-            <Text style={styles.cancelText}>Отмена</Text>
+            <Text style={styles.cancelText}>Отمена</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -152,7 +152,7 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
         {/* From marker */}
         <Marker
           coordinate={{ latitude: from.lat, longitude: from.lng }}
-          title="Откуда"
+          title="من"
           description={from.address}
           pinColor="#16a34a"
           draggable
@@ -162,7 +162,7 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
         {/* To marker */}
         <Marker
           coordinate={{ latitude: to.lat, longitude: to.lng }}
-          title="Куда"
+          title="إلى"
           description={to.address}
           pinColor="#dc2626"
           draggable
@@ -174,8 +174,8 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
           <Marker
             key={driver.driver_id}
             coordinate={{ latitude: driver.lat, longitude: driver.lng }}
-            title="Водитель"
-            description={`${Math.round(driver.distance)}м`}
+            title="سائق"
+            description={`${Math.round(driver.distance)}م`}
           >
             <View style={styles.driverMarker}>
               <Text style={styles.driverMarkerText}>🚗</Text>
@@ -188,7 +188,7 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
       {loadingLocation && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#2563eb" />
-          <Text style={styles.loadingText}>Определение местоположения...</Text>
+          <Text style={styles.loadingText}>جاري تحديد الموقع...</Text>
         </View>
       )}
 
@@ -217,12 +217,12 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.fitBtn} onPress={fitToMarkers}>
-          <Text style={styles.fitBtnText}>Показать маршрут</Text>
+          <Text style={styles.fitBtnText}>اعرض المسار</Text>
         </TouchableOpacity>
 
         {nearbyDrivers.length > 0 && (
           <Text style={styles.driversInfo}>
-            🚗 Водителей поблизости: {nearbyDrivers.length}
+            🚗 السائقون القريبون: {nearbyDrivers.length}
           </Text>
         )}
       </View>

@@ -97,7 +97,7 @@ export default function RatingScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#16a34a" />
-        <Text style={styles.loadingText}>Загрузка рейтинга...</Text>
+        <Text style={styles.loadingText}>جاري تحميل التقييم...</Text>
       </View>
     );
   }
@@ -119,7 +119,7 @@ export default function RatingScreen() {
               {renderStars(Math.round(rating?.average_score ?? 0))}
             </Text>
             <Text style={styles.totalRatings}>
-              {rating?.total_ratings ?? 0} оценок
+              {rating?.total_ratings ?? 0} تقييمات
             </Text>
           </View>
         </View>
@@ -158,13 +158,13 @@ export default function RatingScreen() {
       </Card>
 
       {/* Reviews */}
-      <Text style={styles.sectionTitle}>Отзывы пассажиров</Text>
+      <Text style={styles.sectionTitle}>تقييمات الركاب</Text>
       {reviews.length === 0 ? (
         <Card style={styles.emptyCard}>
           <Text style={styles.emptyIcon}>📝</Text>
-          <Text style={styles.emptyText}>У вас пока нет отзывов</Text>
+          <Text style={styles.emptyText}>لا تقييمات لك بعد</Text>
           <Text style={styles.emptyHint}>
-            Завершите поездки, чтобы получить оценки от пассажиров
+            أكمل الرحلات لتحصل على تقييمات الركاب
           </Text>
         </Card>
       ) : (

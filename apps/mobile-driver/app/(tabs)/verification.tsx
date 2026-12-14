@@ -73,7 +73,7 @@ export default function VerificationScreen() {
 
   const handleStartVerification = async () => {
     if (!token || !licenseNumber.trim()) {
-      Alert.alert("Ошибка", "Введите номер водительского удостоверения");
+      Alert.alert("خطأ", "أدخل رقم رخصة السياقة");
       return;
     }
 
@@ -91,9 +91,9 @@ export default function VerificationScreen() {
     try {
       const result = await startVerification(token, input);
       setVerification(result);
-      Alert.alert("Готово", "Заявка на верификацию создана. Загрузите необходимые документы.");
+      Alert.alert("تم", "تم إنشاء طلب التوثيق. ارفع الوثائق المطلوبة.");
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось создать заявку");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل إنشاء الطلب");
     } finally {
       setSubmitting(false);
     }
@@ -102,7 +102,7 @@ export default function VerificationScreen() {
   const pickAndUpload = async (docType: string) => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert("Ошибка", "Нужен доступ к галерее");
+      Alert.alert("خطأ", "مطلوب صلاحية المعرض");
       return;
     }
 
@@ -126,26 +126,26 @@ export default function VerificationScreen() {
         type: mimeType,
       });
       setDocuments((prev) => [...prev.filter((d) => d.doc_type !== docType), doc]);
-      Alert.alert("Готово", "Документ загружен");
+      Alert.alert("تم", "تم رفع الوثيقة");
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось загрузить");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل التحميل");
     } finally {
       setUploading(null);
     }
   };
 
   const handleDelete = async (docId: string) => {
-    Alert.alert("Удалить документ?", "Это действие нельзя отменить", [
-      { text: "Отмена", style: "cancel" },
+    Alert.alert("حذف الوثيقة؟", "هذا الإجراء لا يمكن التراجع عنه", [
+      { text: "Отمена", style: "cancel" },
       {
-        text: "Удалить",
+        text: "حذف",
         style: "destructive",
         onPress: async () => {
           try {
             await deleteDocument(token!, docId);
             setDocuments((prev) => prev.filter((d) => d.id !== docId));
           } catch (e) {
-            Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось удалить");
+            Alert.alert("خطأ", e instanceof Error ? e.message : "فشل الحذف");
           }
         },
       },
@@ -156,7 +156,7 @@ export default function VerificationScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#16a34a" />
-        <Text style={styles.muted}>Загрузка...</Text>
+        <Text style={styles.muted}>جاري التحميل...</Text>
       </View>
     );
   }
@@ -165,40 +165,40 @@ export default function VerificationScreen() {
   if (!verification) {
     return (
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Верификация водителя</Text>
+        <Text style={styles.title}>توثيق السائق</Text>
         <Text style={styles.subtitle}>
-          Заполните данные и загрузите документы для подтверждения статуса водителя.
+          املأ البيانات وارفع الوثائق لتأكيد صفة السائق.
         </Text>
 
         <Card style={styles.card}>
           <Input
-            label="Номер водительского удостоверения *"
-            placeholder="Серия и номер"
+            label="رقم رخصة السياقة *"
+            placeholder="السلسلة والرقم"
             value={licenseNumber}
             onChangeText={setLicenseNumber}
           />
           <Input
-            label="Модель автомобиля"
+            label="موديل السيارة"
             placeholder="Toyota Camry"
             value={vehicleModel}
             onChangeText={setVehicleModel}
           />
           <Input
-            label="Госномер"
-            placeholder="А123БВ777"
+            label="رقم اللوحة"
+            placeholder="123-أ-45"
             value={vehiclePlate}
             onChangeText={setVehiclePlate}
             autoCapitalize="characters"
           />
           <Input
-            label="Год выпуска"
+            label="سنة الصنع"
             placeholder="2020"
             value={vehicleYear}
             onChangeText={setVehicleYear}
             keyboardType="numeric"
           />
           <Button
-            title={submitting ? "Отправка..." : "Подать заявку"}
+            title={submitting ? "جاري الإرسال..." : "تقديم طلب"}
             onPress={handleStartVerification}
             variant="primary"
             disabled={submitting}
@@ -219,26 +219,26 @@ export default function VerificationScreen() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Верификация</Text>
+        <Text style={styles.title}>التوثيق</Text>
         <Badge label={statusLabel} variant={statusVariant} />
       </View>
 
       {verification.reject_reason && (
         <Card style={[styles.card, styles.rejectCard]}>
-          <Text style={styles.rejectTitle}>Причина отклонения</Text>
+          <Text style={styles.rejectTitle}>سبب الرفض</Text>
           <Text style={styles.rejectText}>{verification.reject_reason}</Text>
         </Card>
       )}
 
       <Card style={styles.card}>
-        <Text style={styles.sectionTitle}>Данные заявки</Text>
+        <Text style={styles.sectionTitle}>بيانات الطلب</Text>
         <View style={styles.row}>
-          <Text style={styles.label}>Права:</Text>
+          <Text style={styles.label}>الرخصة:</Text>
           <Text style={styles.value}>{verification.license_number || "—"}</Text>
         </View>
         {verification.vehicle_model && (
           <View style={styles.row}>
-            <Text style={styles.label}>Авто:</Text>
+            <Text style={styles.label}>السيارة:</Text>
             <Text style={styles.value}>
               {verification.vehicle_model} {verification.vehicle_plate}
             </Text>
@@ -246,7 +246,7 @@ export default function VerificationScreen() {
         )}
         {verification.vehicle_year && (
           <View style={styles.row}>
-            <Text style={styles.label}>Год:</Text>
+            <Text style={styles.label}>السنة:</Text>
             <Text style={styles.value}>{verification.vehicle_year}</Text>
           </View>
         )}
@@ -254,9 +254,9 @@ export default function VerificationScreen() {
 
       {/* Documents */}
       <Card style={styles.card}>
-        <Text style={styles.sectionTitle}>Документы</Text>
+        <Text style={styles.sectionTitle}>الوثائق</Text>
         {verification.status === "pending" && (
-          <Text style={styles.hint}>Загрузите документы для проверки</Text>
+          <Text style={styles.hint}>ارفع الوثائق للفحص</Text>
         )}
 
         {Object.entries(DOC_TYPES).map(([type, label]) => {
@@ -278,7 +278,7 @@ export default function VerificationScreen() {
                     </Text>
                   </View>
                 ) : (
-                  <Text style={styles.docMissing}>Не загружен</Text>
+                  <Text style={styles.docMissing}>غير مرفوع</Text>
                 )}
               </View>
               <View style={styles.docActions}>
@@ -311,7 +311,7 @@ export default function VerificationScreen() {
       {verification.status === "approved" && (
         <Card style={[styles.card, styles.successCard]}>
           <Text style={styles.successText}>
-            🎉 Вы верифицированы! Теперь вы можете принимать заказы.
+            🎉 تم توثيقك! يمكنك الآن استقبال الطلبات.
           </Text>
         </Card>
       )}

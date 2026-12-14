@@ -17,9 +17,9 @@ import { fetchUsers, formatDate, type User } from "@/lib/api";
 export const dynamic = "force-dynamic";
 
 const roleLabels: Record<string, string> = {
-  passenger: "Пассажир",
-  driver: "Водитель",
-  admin: "Администратор",
+  passenger: "راكب",
+  driver: "سائق",
+  admin: "مدير",
 };
 
 const roleBadgeColors: Record<string, string> = {
@@ -45,8 +45,8 @@ export default async function UsersPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Пользователи</h1>
-        <Badge variant="outline">{users.length} пользователей</Badge>
+        <h1 className="text-2xl font-bold">المستخدمون</h1>
+        <Badge variant="outline">{users.length} مستخدمين</Badge>
       </div>
 
       {/* Stats */}
@@ -54,7 +54,7 @@ export default async function UsersPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-blue-600">
-              Пассажиры
+              الركاب
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -64,7 +64,7 @@ export default async function UsersPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-green-600">
-              Водители
+              السائقون
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -74,7 +74,7 @@ export default async function UsersPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-purple-600">
-              Администраторы
+              المدراء
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -84,7 +84,7 @@ export default async function UsersPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-emerald-600">
-              Верифицированы
+              موثّقون
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -96,15 +96,15 @@ export default async function UsersPage() {
       {/* Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Список пользователей</CardTitle>
+          <CardTitle>قائمة المستخدمين</CardTitle>
         </CardHeader>
         <CardContent>
           {users.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Нет пользователей.
+              لا مستخدمين.
               <br />
               <span className="text-xs">
-                Убедитесь, что ADMIN_JWT установлен и Auth API имеет endpoint
+                تأكد أن ADMIN_JWT مضبوط و Auth API لديه endpoint
                 /api/v1/admin/users.
               </span>
             </p>
@@ -114,11 +114,11 @@ export default async function UsersPage() {
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Email</TableHead>
-                  <TableHead>Телефон</TableHead>
-                  <TableHead>Имя</TableHead>
-                  <TableHead>Роль</TableHead>
-                  <TableHead>Верификация</TableHead>
-                  <TableHead>Регистрация</TableHead>
+                  <TableHead>الهاتف</TableHead>
+                  <TableHead>الاسم</TableHead>
+                  <TableHead>الدور</TableHead>
+                  <TableHead>التوثيق</TableHead>
+                  <TableHead>التسجيل</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -143,10 +143,10 @@ export default async function UsersPage() {
                     <TableCell>
                       {user.verified ? (
                         <Badge className="bg-green-100 text-green-800">
-                          Да
+                          نعم
                         </Badge>
                       ) : (
-                        <Badge className="bg-gray-100 text-gray-800">Нет</Badge>
+                        <Badge className="bg-gray-100 text-gray-800">لا</Badge>
                       )}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">

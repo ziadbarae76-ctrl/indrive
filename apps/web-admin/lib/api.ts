@@ -346,17 +346,17 @@ export async function fetchUserRating(
 }
 
 export const TAG_LABELS: Record<string, string> = {
-  polite: "Вежливый",
-  clean_car: "Чистая машина",
-  safe_driving: "Безопасное вождение",
-  fast: "Быстрая поездка",
-  good_music: "Хорошая музыка",
-  comfortable: "Комфортно",
-  on_time: "Вовремя",
-  professional: "Профессиональный",
-  friendly: "Дружелюбный",
-  respectful: "Уважительный",
-  clean: "Аккуратный",
+  polite: "مهذب",
+  clean_car: "سيارة نظيفة",
+  safe_driving: "قيادة آمنة",
+  fast: "رحلة سريعة",
+  good_music: "موسيقى جميلة",
+  comfortable: "مريح",
+  on_time: "في الوقت",
+  professional: "محترف",
+  friendly: "ودود",
+  respectful: "محترم",
+  clean: "مرتب",
 };
 
 // ============ PROMO CODES ============
@@ -547,16 +547,16 @@ export function getStatusColor(status: string): string {
 
 export function getStatusLabel(status: string): string {
   const labels: Record<string, string> = {
-    pending: "Ожидает",
-    processing: "В обработке",
-    completed: "Завершён",
-    approved: "Одобрено",
-    failed: "Ошибка",
-    rejected: "Отклонено",
-    cancelled: "Отменён",
-    refunded: "Возврат",
-    in_progress: "В процессе",
-    matched: "Назначен",
+    pending: "في الانتظار",
+    processing: "قيد المعالجة",
+    completed: "مكتمل",
+    approved: "موافق عليه",
+    failed: "خطأ",
+    rejected: "مرفوض",
+    cancelled: "Отمенён",
+    refunded: "إرجاع",
+    in_progress: "قيد التنفيذ",
+    matched: "معيّن",
   };
   return labels[status] ?? status;
 }

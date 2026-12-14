@@ -22,10 +22,10 @@ interface PageProps {
 }
 
 const providerLabels: Record<string, string> = {
-  cash: "Наличные",
+  cash: "نقدا",
   tinkoff: "Tinkoff",
   yoomoney: "YooMoney",
-  sber: "Сбербанк",
+  sber: "سبربنك",
 };
 
 export default async function PaymentDetailPage({ params }: PageProps) {
@@ -47,9 +47,9 @@ export default async function PaymentDetailPage({ params }: PageProps) {
             href="/payments"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            ← Назад к списку
+            ← رجوع للقائمة
           </Link>
-          <h1 className="text-2xl font-bold mt-2">Платёж</h1>
+          <h1 className="text-2xl font-bold mt-2">دفعة</h1>
         </div>
         <Badge className={getStatusColor(payment.status)}>
           {getStatusLabel(payment.status)}
@@ -60,23 +60,23 @@ export default async function PaymentDetailPage({ params }: PageProps) {
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Основная информация</CardTitle>
+            <CardTitle>المعلومات الأساسية</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="text-sm text-muted-foreground">ID платежа</p>
+              <p className="text-sm text-muted-foreground">ID الدفعة</p>
               <p className="font-mono text-sm">{payment.id}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">ID поездки</p>
+              <p className="text-sm text-muted-foreground">ID رحلة</p>
               <p className="font-mono text-sm">{payment.ride_id}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">ID пользователя</p>
+              <p className="text-sm text-muted-foreground">ID مستخدم</p>
               <p className="font-mono text-sm">{payment.user_id}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Сумма</p>
+              <p className="text-sm text-muted-foreground">المبلغ</p>
               <p className="text-2xl font-bold">
                 {formatCurrency(payment.amount, payment.currency)}
               </p>
@@ -86,17 +86,17 @@ export default async function PaymentDetailPage({ params }: PageProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Детали оплаты</CardTitle>
+            <CardTitle>تفاصيل الدفع</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="text-sm text-muted-foreground">Метод оплаты</p>
+              <p className="text-sm text-muted-foreground">طريقة الدفع</p>
               <p className="font-medium">
-                {payment.method === "cash" ? "Наличные" : "Карта"}
+                {payment.method === "cash" ? "نقدا" : "البطاقة"}
               </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Провайдер</p>
+              <p className="text-sm text-muted-foreground">المزود</p>
               <p className="font-medium">
                 {providerLabels[payment.provider] || payment.provider}
               </p>
@@ -104,14 +104,14 @@ export default async function PaymentDetailPage({ params }: PageProps) {
             {payment.external_id && (
               <div>
                 <p className="text-sm text-muted-foreground">
-                  ID в платёжной системе
+                  ID في نظام الدفع
                 </p>
                 <p className="font-mono text-xs">{payment.external_id}</p>
               </div>
             )}
             {payment.description && (
               <div>
-                <p className="text-sm text-muted-foreground">Описание</p>
+                <p className="text-sm text-muted-foreground">الوصف</p>
                 <p>{payment.description}</p>
               </div>
             )}
@@ -122,22 +122,22 @@ export default async function PaymentDetailPage({ params }: PageProps) {
       {/* Dates */}
       <Card>
         <CardHeader>
-          <CardTitle>Даты</CardTitle>
+          <CardTitle>التواريخ</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
           <div>
-            <p className="text-sm text-muted-foreground">Создан</p>
+            <p className="text-sm text-muted-foreground">تم الإنشاء</p>
             <p>{formatDate(payment.created_at)}</p>
           </div>
           {payment.paid_at && (
             <div>
-              <p className="text-sm text-muted-foreground">Оплачен</p>
+              <p className="text-sm text-muted-foreground">مدفوع</p>
               <p>{formatDate(payment.paid_at)}</p>
             </div>
           )}
           {payment.refunded_at && (
             <div>
-              <p className="text-sm text-muted-foreground">Возвращён</p>
+              <p className="text-sm text-muted-foreground">تم الإرجاع</p>
               <p>{formatDate(payment.refunded_at)}</p>
             </div>
           )}
@@ -148,7 +148,7 @@ export default async function PaymentDetailPage({ params }: PageProps) {
       {payment.fail_reason && (
         <Card className="border-red-200">
           <CardHeader>
-            <CardTitle className="text-red-600">Ошибка</CardTitle>
+            <CardTitle className="text-red-600">خطأ</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-red-600">{payment.fail_reason}</p>
@@ -160,7 +160,7 @@ export default async function PaymentDetailPage({ params }: PageProps) {
       {canRefund && (
         <Card>
           <CardHeader>
-            <CardTitle>Возврат средств</CardTitle>
+            <CardTitle>إرجاع المبالغ</CardTitle>
           </CardHeader>
           <CardContent>
             <RefundActions paymentId={payment.id} amount={payment.amount} />
@@ -172,7 +172,7 @@ export default async function PaymentDetailPage({ params }: PageProps) {
       {payment.confirm_url && payment.status === "pending" && (
         <Card>
           <CardHeader>
-            <CardTitle>Ссылка для оплаты</CardTitle>
+            <CardTitle>رابط الدفع</CardTitle>
           </CardHeader>
           <CardContent>
             <a

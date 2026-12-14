@@ -24,12 +24,12 @@ import {
 } from "../../lib/api";
 
 const statusLabel: Record<string, string> = {
-  requested: "Ожидает ставок",
-  bidding: "Ставки",
-  matched: "Пассажир принял",
-  in_progress: "В пути",
-  completed: "Завершена",
-  cancelled: "Отменена",
+  requested: "في انتظار العروض",
+  bidding: "العروض",
+  matched: "الراكب قبل",
+  in_progress: "في الطريق",
+  completed: "مكتملة",
+  cancelled: "Отمенена",
 };
 
 export default function RideDetailScreen() {
@@ -76,16 +76,16 @@ export default function RideDetailScreen() {
     if (!token || !id) return;
     const p = parseFloat(price.replace(",", "."));
     if (isNaN(p) || p <= 0) {
-      Alert.alert("Ошибка", "Введите цену в рублях");
+      Alert.alert("خطأ", "أدخل السعر بالدرهم");
       return;
     }
     setLoading(true);
     try {
       await placeBid(token, id, p);
-      Alert.alert("Готово", "Ставка отправлена");
+      Alert.alert("تم", "تم إرسال العرض");
       load();
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось сделать ставку");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل تقديم العرض");
     } finally {
       setLoading(false);
     }
@@ -93,17 +93,17 @@ export default function RideDetailScreen() {
 
   const handleStatus = (status: "in_progress" | "completed" | "cancelled") => {
     if (!token || !id) return;
-    const labels = { in_progress: "Начать поездку", completed: "Завершить", cancelled: "Отменить" };
-    Alert.alert(labels[status], "Подтвердить?", [
-      { text: "Нет", style: "cancel" },
+    const labels = { in_progress: "ابدأ الرحلة", completed: "إنهاء", cancelled: "Отمенить" };
+    Alert.alert(labels[status], "تأكيد؟", [
+      { text: "لا", style: "cancel" },
       {
-        text: "Да",
+        text: "نعم",
         onPress: async () => {
           try {
             const updated = await updateRideStatus(token, id, status);
             setRide(updated);
           } catch (e) {
-            Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось обновить статус");
+            Alert.alert("خطأ", e instanceof Error ? e.message : "فشل تحديث الحالة");
           }
         },
       },
@@ -115,14 +115,14 @@ export default function RideDetailScreen() {
     const { from, to } = ride;
     const url = `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}`;
     Linking.openURL(url).catch(() => {
-      Alert.alert("Ошибка", "Не удалось открыть карты");
+      Alert.alert("خطأ", "فشل فتح الخرائط");
     });
   };
 
   if (!ride) {
     return (
       <View style={styles.center}>
-        <Text style={styles.muted}>Загрузка...</Text>
+        <Text style={styles.muted}>جاري التحميل...</Text>
       </View>
     );
   }
@@ -139,7 +139,7 @@ export default function RideDetailScreen() {
     >
       <Card style={styles.card}>
         <View style={styles.row}>
-          <Text style={styles.label}>Статус</Text>
+          <Text style={styles.label}>الحالة</Text>
           <Badge
             label={statusLabel[ride.status] ?? ride.status}
             variant={
@@ -152,13 +152,13 @@ export default function RideDetailScreen() {
           />
         </View>
         <Text style={styles.route}>
-          Откуда: {ride.from.address ?? `${ride.from.lat}, ${ride.from.lng}`}
+          من: {ride.from.address ?? `${ride.from.lat}, ${ride.from.lng}`}
         </Text>
         <Text style={styles.route}>
-          Куда: {ride.to.address ?? `${ride.to.lat}, ${ride.to.lng}`}
+          إلى: {ride.to.address ?? `${ride.to.lat}, ${ride.to.lng}`}
         </Text>
         {ride.price != null ? (
-          <Text style={styles.price}>Цена: {ride.price} ₽</Text>
+          <Text style={styles.price}>السعر: {ride.price} ₽</Text>
         ) : null}
 
         {/* Tracking status indicator */}
@@ -172,10 +172,10 @@ export default function RideDetailScreen() {
             />
             <Text style={styles.trackingText}>
               {isTracking
-                ? "📍 Позиция передаётся пассажиру"
+                ? "📍 يُرسل موقعك للراكب"
                 : isTrackingConnected
-                  ? "Подключено, ожидание GPS..."
-                  : "Подключение к трекингу..."}
+                  ? "متصل، انتظار GPS..."
+                  : "جاري الاتصال بالتتبع..."}
             </Text>
           </View>
         )}
@@ -183,21 +183,21 @@ export default function RideDetailScreen() {
 
       {canBid ? (
         <Card style={styles.card}>
-          <Text style={styles.sectionTitle}>Сделать ставку (₽)</Text>
+          <Text style={styles.sectionTitle}>قدّم عرضا (₽)</Text>
           <View style={styles.bidRow}>
             <Button title="500 ₽" onPress={() => setPrice("500")} variant="outline" style={styles.bidBtn} />
             <Button title="700 ₽" onPress={() => setPrice("700")} variant="outline" style={styles.bidBtn} />
             <Button title="1000 ₽" onPress={() => setPrice("1000")} variant="outline" style={styles.bidBtn} />
           </View>
           <Input
-            label="Цена (₽)"
+            label="السعر (₽)"
             placeholder="500"
             value={price}
             onChangeText={setPrice}
             keyboardType="numeric"
           />
           <Button
-            title="Подтвердить ставку"
+            title="أكّد العرض"
             onPress={handlePlaceBid}
             variant="primary"
             disabled={loading || !price.trim()}
@@ -214,16 +214,16 @@ export default function RideDetailScreen() {
               onPress={() => router.push(`/chat/${id}`)}
             >
               <Text style={styles.chatButtonIcon}>💬</Text>
-              <Text style={styles.chatButtonText}>Чат с пассажиром</Text>
+              <Text style={styles.chatButtonText}>محادثة مع الراكب</Text>
               <Text style={styles.chatButtonArrow}>→</Text>
             </TouchableOpacity>
           </Card>
 
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>Действия</Text>
+            <Text style={styles.sectionTitle}>إجراءات</Text>
             {ride.status === "matched" ? (
               <Button
-                title="Начать поездку"
+                title="ابدأ الرحلة"
                 onPress={() => handleStatus("in_progress")}
                 variant="primary"
               />
@@ -231,13 +231,13 @@ export default function RideDetailScreen() {
             {ride.status === "in_progress" ? (
               <>
                 <Button
-                  title="Открыть навигацию (Google Maps)"
+                  title="فتح الملاحة (Google Maps)"
                   onPress={openNavigation}
                   variant="outline"
                   style={styles.navBtn}
                 />
                 <Button
-                  title="Завершить поездку"
+                  title="إنهاء الرحلة"
                   onPress={() => handleStatus("completed")}
                   variant="primary"
                   style={styles.actionBtn}
@@ -245,7 +245,7 @@ export default function RideDetailScreen() {
               </>
             ) : null}
             <Button
-              title="Отменить"
+              title="Отمенить"
               onPress={() => handleStatus("cancelled")}
               variant="outline"
               style={styles.actionBtn}
@@ -258,14 +258,14 @@ export default function RideDetailScreen() {
         <Card style={styles.card}>
           <View style={styles.completedHeader}>
             <Text style={styles.completedIcon}>✅</Text>
-            <Text style={styles.completedTitle}>Поездка завершена</Text>
+            <Text style={styles.completedTitle}>انتهت الرحلة</Text>
           </View>
           <TouchableOpacity
             style={styles.rateButton}
             onPress={() => router.push(`/rate/${id}`)}
           >
             <Text style={styles.rateButtonIcon}>⭐</Text>
-            <Text style={styles.rateButtonText}>Оценить пассажира</Text>
+            <Text style={styles.rateButtonText}>تقييم الراكب</Text>
             <Text style={styles.rateButtonArrow}>→</Text>
           </TouchableOpacity>
         </Card>

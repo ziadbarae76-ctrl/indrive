@@ -21,7 +21,7 @@ export default function ChatScreen() {
         rideId={rideId}
         userId={userId}
         token={token}
-        otherUserName="Водитель"
+        otherUserName="سائق"
       />
     </View>
   );

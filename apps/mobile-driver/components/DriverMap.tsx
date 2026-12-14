@@ -150,7 +150,7 @@ export function DriverMap({ rides, token, isOnline }: Props) {
       <View style={[styles.statusBanner, isOnline ? styles.statusOnline : styles.statusOffline]}>
         <View style={[styles.statusDot, isOnline ? styles.dotOnline : styles.dotOffline]} />
         <Text style={styles.statusText}>
-          {isOnline ? "Вы на линии" : "Вы офлайн"}
+          {isOnline ? "أنت متاح" : "أنت غير متصل"}
         </Text>
       </View>
 
@@ -176,14 +176,14 @@ export function DriverMap({ rides, token, isOnline }: Props) {
             </View>
             <Callout tooltip onPress={() => handleRidePress(ride)}>
               <View style={styles.callout}>
-                <Text style={styles.calloutTitle}>Заявка #{ride.id.slice(0, 8)}</Text>
+                <Text style={styles.calloutTitle}>طلب #{ride.id.slice(0, 8)}</Text>
                 <Text style={styles.calloutText} numberOfLines={1}>
                   {ride.from.address || `${ride.from.lat.toFixed(4)}, ${ride.from.lng.toFixed(4)}`}
                 </Text>
                 <Text style={styles.calloutText} numberOfLines={1}>
                   → {ride.to.address || `${ride.to.lat.toFixed(4)}, ${ride.to.lng.toFixed(4)}`}
                 </Text>
-                <Text style={styles.calloutAction}>Нажмите для ставки</Text>
+                <Text style={styles.calloutAction}>اضغط للتقديم</Text>
               </View>
             </Callout>
           </Marker>
@@ -194,7 +194,7 @@ export function DriverMap({ rides, token, isOnline }: Props) {
       {loadingLocation && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#16a34a" />
-          <Text style={styles.loadingText}>Определение местоположения...</Text>
+          <Text style={styles.loadingText}>جاري تحديد الموقع...</Text>
         </View>
       )}
 
@@ -214,7 +214,7 @@ export function DriverMap({ rides, token, isOnline }: Props) {
       {rides.length > 0 && (
         <View style={styles.rideCount}>
           <Text style={styles.rideCountText}>
-            Заявок поблизости: {rides.length}
+            طلبات قريبة: {rides.length}
           </Text>
         </View>
       )}

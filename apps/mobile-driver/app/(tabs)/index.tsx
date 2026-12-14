@@ -69,13 +69,13 @@ export default function AvailableRidesScreen() {
       <Card style={styles.rideCard}>
         <View style={styles.rideHeader}>
           <Text style={styles.rideId}>#{item.id.slice(0, 8)}</Text>
-          <Badge label={item.status === "requested" ? "Ожидает ставок" : "Ставки"} variant="default" />
+          <Badge label={item.status === "requested" ? "في انتظار العروض" : "العروض"} variant="default" />
         </View>
         <Text style={styles.rideRoute}>
           {item.from.address ?? `${item.from.lat.toFixed(2)}, ${item.from.lng.toFixed(2)}`} →{" "}
           {item.to.address ?? `${item.to.lat.toFixed(2)}, ${item.to.lng.toFixed(2)}`}
         </Text>
-        <Text style={styles.hint}>Нажмите, чтобы сделать ставку</Text>
+        <Text style={styles.hint}>اضغط لتقديم عرض</Text>
       </Card>
     </TouchableOpacity>
   );
@@ -85,7 +85,7 @@ export default function AvailableRidesScreen() {
       {/* Online toggle header */}
       <View style={styles.header}>
         <View style={styles.onlineToggle}>
-          <Text style={styles.onlineLabel}>На линии</Text>
+          <Text style={styles.onlineLabel}>متاح</Text>
           <Switch
             value={isOnline}
             onValueChange={handleOnlineToggle}
@@ -125,10 +125,10 @@ export default function AvailableRidesScreen() {
               <Text style={styles.emptyIcon}>🚗</Text>
               <Text style={styles.empty}>
                 {isOnline
-                  ? "Нет открытых заявок поблизости"
-                  : "Включите «На линии», чтобы видеть заявки"}
+                  ? "لا طلبات مفتوحة قريبة"
+                  : "فعّل «متاح» لرؤية الطلبات"}
               </Text>
-              <Button title="Обновить" onPress={load} variant="outline" />
+              <Button title="تحديث" onPress={load} variant="outline" />
             </View>
           ) : (
             <FlatList

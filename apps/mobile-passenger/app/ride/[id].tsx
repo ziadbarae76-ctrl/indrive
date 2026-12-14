@@ -38,12 +38,12 @@ import {
 } from "../../lib/api";
 
 const statusLabel: Record<string, string> = {
-  requested: "Ожидает ставок",
-  bidding: "Ставки",
-  matched: "Водитель найден",
-  in_progress: "В пути",
-  completed: "Завершена",
-  cancelled: "Отменена",
+  requested: "في انتظار العروض",
+  bidding: "العروض",
+  matched: "تم إيجاد السائق",
+  in_progress: "في الطريق",
+  completed: "مكتملة",
+  cancelled: "Отمенена",
 };
 
 export default function RideDetailScreen() {
@@ -111,17 +111,17 @@ export default function RideDetailScreen() {
 
   const handleAcceptBid = (bidId: string) => {
     if (!token || !id) return;
-    Alert.alert("Принять ставку?", "Подтвердите выбор водителя", [
-      { text: "Отмена", style: "cancel" },
+    Alert.alert("قبول العرض؟", "أكّد اختيار السائق", [
+      { text: "Отمена", style: "cancel" },
       {
-        text: "Принять",
+        text: "قبول",
         onPress: async () => {
           try {
             const updated = await acceptBid(token, id, bidId);
             setRide(updated);
             setBids([]);
           } catch (e) {
-            Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось принять ставку");
+            Alert.alert("خطأ", e instanceof Error ? e.message : "فشل قبول العرض");
           }
         },
       },
@@ -130,17 +130,17 @@ export default function RideDetailScreen() {
 
   const handleStatus = (status: "in_progress" | "completed" | "cancelled") => {
     if (!token || !id) return;
-    const labels = { in_progress: "Начать поездку", completed: "Завершить", cancelled: "Отменить" };
-    Alert.alert(labels[status], "Подтвердить?", [
-      { text: "Нет", style: "cancel" },
+    const labels = { in_progress: "ابدأ الرحلة", completed: "إنهاء", cancelled: "Отمенить" };
+    Alert.alert(labels[status], "تأكيد؟", [
+      { text: "لا", style: "cancel" },
       {
-        text: "Да",
+        text: "نعم",
         onPress: async () => {
           try {
             const updated = await updateRideStatus(token, id, status);
             setRide(updated);
           } catch (e) {
-            Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось обновить статус");
+            Alert.alert("خطأ", e instanceof Error ? e.message : "فشل تحديث الحالة");
           }
         },
       },
@@ -154,10 +154,10 @@ export default function RideDetailScreen() {
       const result = await validatePromo(token, promoCode.trim(), ride.price);
       setPromoResult(result);
       if (!result.valid) {
-        Alert.alert("Ошибка", result.error ?? "Промокод недействителен");
+        Alert.alert("خطأ", result.error ?? "الكود غير صالح");
       }
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось проверить промокод");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل التحقق من الكود");
     } finally {
       setPromoLoading(false);
     }
@@ -183,7 +183,7 @@ export default function RideDetailScreen() {
       if (selectedPaymentType === "cash") {
         // Cash payment — just mark confirmed (driver receives cash)
         await confirmCashPayment(token, id);
-        Alert.alert("Успешно", "Оплата наличными подтверждена");
+        Alert.alert("بنجاح", "تم تأكيد الدفع نقدا");
         load();
       } else {
         // Card payment
@@ -204,15 +204,15 @@ export default function RideDetailScreen() {
           // After redirect, refresh
           load();
         } else if (intent.status === "completed") {
-          Alert.alert("Успешно", "Оплата прошла успешно");
+          Alert.alert("بنجاح", "تم الدفع بنجاح");
           load();
         } else {
-          Alert.alert("Ожидание", "Платёж обрабатывается, обновите страницу");
+          Alert.alert("انتظار", "الدفعة قيد المعالجة، حدّث الصفحة");
           load();
         }
       }
     } catch (e) {
-      Alert.alert("Ошибка оплаты", e instanceof Error ? e.message : "Не удалось провести оплату");
+      Alert.alert("خطأ في الدفع", e instanceof Error ? e.message : "فشل تنفيذ الدفع");
     } finally {
       setPaying(false);
     }
@@ -221,7 +221,7 @@ export default function RideDetailScreen() {
   if (loading || !ride) {
     return (
       <View style={styles.center}>
-        <Text style={styles.muted}>{loading ? "Загрузка..." : "Поездка не найдена"}</Text>
+        <Text style={styles.muted}>{loading ? "جاري التحميل..." : "الرحلة غير موجودة"}</Text>
       </View>
     );
   }
@@ -239,7 +239,7 @@ export default function RideDetailScreen() {
     >
       <Card style={styles.card}>
         <View style={styles.row}>
-          <Text style={styles.label}>Статус</Text>
+          <Text style={styles.label}>الحالة</Text>
           <Badge
             label={statusLabel[ride.status] ?? ride.status}
             variant={
@@ -252,26 +252,26 @@ export default function RideDetailScreen() {
           />
         </View>
         <Text style={styles.route}>
-          Откуда: {ride.from.address ?? `${ride.from.lat}, ${ride.from.lng}`}
+          من: {ride.from.address ?? `${ride.from.lat}, ${ride.from.lng}`}
         </Text>
         <Text style={styles.route}>
-          Куда: {ride.to.address ?? `${ride.to.lat}, ${ride.to.lng}`}
+          إلى: {ride.to.address ?? `${ride.to.lat}, ${ride.to.lng}`}
         </Text>
         {ride.price != null ? (
-          <Text style={styles.price}>Цена: {ride.price} ₽</Text>
+          <Text style={styles.price}>السعر: {ride.price} ₽</Text>
         ) : null}
       </Card>
 
       {canAcceptBids ? (
         <Card style={styles.card}>
-          <Text style={styles.sectionTitle}>Ставки водителей</Text>
+          <Text style={styles.sectionTitle}>عروض السائقين</Text>
           {bids
             .filter((b) => b.status === "pending")
             .map((bid) => (
               <View key={bid.id} style={styles.bidRow}>
                 <Text style={styles.bidPrice}>{bid.price} ₽</Text>
                 <Button
-                  title="Принять"
+                  title="قبول"
                   onPress={() => handleAcceptBid(bid.id)}
                   variant="primary"
                   style={styles.bidBtn}
@@ -298,7 +298,7 @@ export default function RideDetailScreen() {
 
           {/* Payment selection */}
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>Способ оплаты</Text>
+            <Text style={styles.sectionTitle}>طريقة الدفع</Text>
 
             {/* Payment type toggle */}
             <View style={styles.paymentTypeRow}>
@@ -318,7 +318,7 @@ export default function RideDetailScreen() {
                     selectedPaymentType === "cash" && styles.paymentTypeBtnTextActive,
                   ]}
                 >
-                  💵 Наличные
+                  💵 نقدا
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -334,7 +334,7 @@ export default function RideDetailScreen() {
                     selectedPaymentType === "card" && styles.paymentTypeBtnTextActive,
                   ]}
                 >
-                  💳 Карта
+                  💳 البطاقة
                 </Text>
               </TouchableOpacity>
             </View>
@@ -344,7 +344,7 @@ export default function RideDetailScreen() {
                 {/* Saved cards */}
                 {paymentMethods.length > 0 && (
                   <View style={styles.savedCardsSection}>
-                    <Text style={styles.subsectionTitle}>Сохранённые карты</Text>
+                    <Text style={styles.subsectionTitle}>البطاقات المحفوظة</Text>
                     {paymentMethods.map((pm) => (
                       <TouchableOpacity
                         key={pm.id}
@@ -360,7 +360,7 @@ export default function RideDetailScreen() {
                         <Text style={styles.savedCardText}>
                           {pm.brand} •••• {pm.last4}
                         </Text>
-                        {pm.is_default && <Badge label="Основная" variant="primary" />}
+                        {pm.is_default && <Badge label="الأساسية" variant="primary" />}
                         {selectedMethod?.id === pm.id && <Text style={styles.checkmark}>✓</Text>}
                       </TouchableOpacity>
                     ))}
@@ -370,7 +370,7 @@ export default function RideDetailScreen() {
                 {/* New card / provider selection */}
                 {!selectedMethod && (
                   <View style={styles.newCardSection}>
-                    <Text style={styles.subsectionTitle}>Новая карта</Text>
+                    <Text style={styles.subsectionTitle}>بطاقة جديدة</Text>
                     <View style={styles.providerRow}>
                       {providers
                         .filter((p) => p !== "cash")
@@ -396,7 +396,7 @@ export default function RideDetailScreen() {
                     </View>
 
                     <View style={styles.saveCardRow}>
-                      <Text style={styles.saveCardText}>Сохранить карту</Text>
+                      <Text style={styles.saveCardText}>احفظ البطاقة</Text>
                       <Switch
                         value={saveCard}
                         onValueChange={setSaveCard}
@@ -413,7 +413,7 @@ export default function RideDetailScreen() {
                     onPress={() => setSelectedMethod(selectedMethod ? null : paymentMethods[0])}
                   >
                     <Text style={styles.useNewBtnText}>
-                      {selectedMethod ? "Использовать новую карту" : "Выбрать из сохранённых"}
+                      {selectedMethod ? "استخدم بطاقة جديدة" : "اختر من المحفوظات"}
                     </Text>
                   </TouchableOpacity>
                 )}
@@ -423,13 +423,13 @@ export default function RideDetailScreen() {
 
           {/* Promo code */}
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>🎁 Промокод</Text>
+            <Text style={styles.sectionTitle}>🎁 كود العرض</Text>
             {promoResult?.valid ? (
               <View style={styles.promoApplied}>
                 <View style={styles.promoAppliedInfo}>
                   <Text style={styles.promoAppliedCode}>{promoCode.toUpperCase()}</Text>
                   <Text style={styles.promoAppliedDiscount}>
-                    Скидка: {promoResult.discount.toFixed(0)} ₽
+                    الخصم: {promoResult.discount.toFixed(0)} ₽
                   </Text>
                 </View>
                 <TouchableOpacity onPress={handleRemovePromo} style={styles.promoRemoveBtn}>
@@ -440,7 +440,7 @@ export default function RideDetailScreen() {
               <View style={styles.promoInputRow}>
                 <TextInput
                   style={styles.promoInput}
-                  placeholder="Введите промокод"
+                  placeholder="أدخل كود العرض"
                   placeholderTextColor="#94a3b8"
                   value={promoCode}
                   onChangeText={setPromoCode}
@@ -452,7 +452,7 @@ export default function RideDetailScreen() {
                   disabled={!promoCode.trim() || promoLoading}
                 >
                   <Text style={styles.promoApplyBtnText}>
-                    {promoLoading ? "..." : "Применить"}
+                    {promoLoading ? "..." : "تطبيق"}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -460,15 +460,15 @@ export default function RideDetailScreen() {
             {promoResult?.valid && (
               <View style={styles.promoSummary}>
                 <View style={styles.promoSummaryRow}>
-                  <Text style={styles.promoSummaryLabel}>Стоимость поездки:</Text>
+                  <Text style={styles.promoSummaryLabel}>سعر الرحلة:</Text>
                   <Text style={styles.promoSummaryValue}>{ride.price} ₽</Text>
                 </View>
                 <View style={styles.promoSummaryRow}>
-                  <Text style={styles.promoSummaryLabel}>Скидка:</Text>
+                  <Text style={styles.promoSummaryLabel}>الخصم:</Text>
                   <Text style={styles.promoSummaryDiscount}>−{promoResult.discount.toFixed(0)} ₽</Text>
                 </View>
                 <View style={[styles.promoSummaryRow, styles.promoSummaryTotal]}>
-                  <Text style={styles.promoSummaryTotalLabel}>Итого:</Text>
+                  <Text style={styles.promoSummaryTotalLabel}>الإجمالي:</Text>
                   <Text style={styles.promoSummaryTotalValue}>{promoResult.final_price.toFixed(0)} ₽</Text>
                 </View>
               </View>
@@ -482,17 +482,17 @@ export default function RideDetailScreen() {
               onPress={() => router.push(`/chat/${id}`)}
             >
               <Text style={styles.chatButtonIcon}>💬</Text>
-              <Text style={styles.chatButtonText}>Чат с водителем</Text>
+              <Text style={styles.chatButtonText}>محادثة مع السائق</Text>
               <Text style={styles.chatButtonArrow}>→</Text>
             </TouchableOpacity>
           </Card>
 
           {/* Actions */}
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>Действия</Text>
+            <Text style={styles.sectionTitle}>إجراءات</Text>
             {ride.status === "matched" ? (
               <Button
-                title="Начать поездку"
+                title="ابدأ الرحلة"
                 onPress={() => handleStatus("in_progress")}
                 variant="primary"
               />
@@ -500,13 +500,13 @@ export default function RideDetailScreen() {
             {ride.status === "in_progress" ? (
               <>
                 <Button
-                  title={paying ? "Обработка..." : `Оплатить ${finalPrice.toFixed(0)} ₽`}
+                  title={paying ? "معالجة..." : `ادفع ${finalPrice.toFixed(0)} ₽`}
                   onPress={handlePayment}
                   variant="primary"
                   disabled={paying}
                 />
                 <Button
-                  title="Завершить без оплаты"
+                  title="إنهاء بدون دفع"
                   onPress={() => handleStatus("completed")}
                   variant="outline"
                   style={styles.actionBtn}
@@ -514,7 +514,7 @@ export default function RideDetailScreen() {
               </>
             ) : null}
             <Button
-              title="Отменить"
+              title="Отمенить"
               onPress={() => handleStatus("cancelled")}
               variant="outline"
               style={styles.actionBtn}
@@ -524,21 +524,21 @@ export default function RideDetailScreen() {
       ) : null}
 
       {ride.status === "requested" || ride.status === "bidding" ? (
-        <Text style={styles.hint}>Ожидайте ставки от водителей. Обновите страницу.</Text>
+        <Text style={styles.hint}>انتظر عروض السائقين. حدّث الصفحة.</Text>
       ) : null}
 
       {ride.status === "completed" ? (
         <Card style={styles.card}>
           <View style={styles.completedHeader}>
             <Text style={styles.completedIcon}>✅</Text>
-            <Text style={styles.completedTitle}>Поездка завершена</Text>
+            <Text style={styles.completedTitle}>انتهت الرحلة</Text>
           </View>
           <TouchableOpacity
             style={styles.rateButton}
             onPress={() => router.push(`/rate/${id}`)}
           >
             <Text style={styles.rateButtonIcon}>⭐</Text>
-            <Text style={styles.rateButtonText}>Оценить водителя</Text>
+            <Text style={styles.rateButtonText}>تقييم السائق</Text>
             <Text style={styles.rateButtonArrow}>→</Text>
           </TouchableOpacity>
         </Card>

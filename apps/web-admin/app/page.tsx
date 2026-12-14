@@ -24,13 +24,13 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">Дашборд</h1>
+      <h1 className="text-2xl font-bold">نعملوحة القيادة</h1>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Всего поездок
+              مجموع الرحلات
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -40,7 +40,7 @@ export default async function DashboardPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Завершено сегодня
+              مكتمل اليوم
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              В процессе
+              قيد التنفيذ
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -60,7 +60,7 @@ export default async function DashboardPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Выручка (завершённые)
+              Выруسка (завершённые)
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -71,12 +71,12 @@ export default async function DashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Аналитика</CardTitle>
+          <CardTitle>التحليلات</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Данные загружаются из Ride API. Для полной аналитики подключите
-            TimescaleDB и дашборды Grafana.
+            تُحمّل البيانات من Ride API. لتحليلات كاملة، اربط
+            TimescaleDB والوحات Grafana.
           </p>
         </CardContent>
       </Card>

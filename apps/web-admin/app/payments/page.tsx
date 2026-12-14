@@ -25,10 +25,10 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 
 const providerLabels: Record<string, string> = {
-  cash: "Наличные",
+  cash: "نقدا",
   tinkoff: "Tinkoff",
   yoomoney: "YooMoney",
-  sber: "Сбербанк",
+  sber: "سبربنك",
 };
 
 export default async function PaymentsPage() {
@@ -57,8 +57,8 @@ export default async function PaymentsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Платежи</h1>
-        <Badge variant="outline">{payments.length} платежей</Badge>
+        <h1 className="text-2xl font-bold">المدفوعات</h1>
+        <Badge variant="outline">{payments.length} مدفوعات</Badge>
       </div>
 
       {/* Stats */}
@@ -66,20 +66,20 @@ export default async function PaymentsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-green-600">
-              Оплачено
+              مدفوع
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold">{formatCurrency(totalAmount)}</p>
             <p className="text-xs text-muted-foreground">
-              {completed.length} платежей
+              {completed.length} مدفوعات
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-yellow-600">
-              Ожидают оплаты
+              في انتظار الدفع
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -89,7 +89,7 @@ export default async function PaymentsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-red-600">
-              Ошибки
+              الأخطاء
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -99,13 +99,13 @@ export default async function PaymentsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-purple-600">
-              Возвраты
+              الإرجاعات
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold">{formatCurrency(refundedAmount)}</p>
             <p className="text-xs text-muted-foreground">
-              {refunded.length} возвратов
+              {refunded.length} إرجاعات
             </p>
           </CardContent>
         </Card>
@@ -130,15 +130,15 @@ export default async function PaymentsPage() {
       {/* Table */}
       <Card>
         <CardHeader>
-          <CardTitle>История платежей</CardTitle>
+          <CardTitle>سجل المدفوعات</CardTitle>
         </CardHeader>
         <CardContent>
           {payments.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Нет платежей.
+              لا مدفوعات.
               <br />
               <span className="text-xs">
-                Убедитесь, что ADMIN_JWT установлен и Payment API доступен.
+                تأكد أن ADMIN_JWT مضبوط و Payment API متاح.
               </span>
             </p>
           ) : (
@@ -146,12 +146,12 @@ export default async function PaymentsPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>ID</TableHead>
-                  <TableHead>Поездка</TableHead>
-                  <TableHead>Сумма</TableHead>
-                  <TableHead>Метод</TableHead>
-                  <TableHead>Провайдер</TableHead>
-                  <TableHead>Статус</TableHead>
-                  <TableHead>Дата</TableHead>
+                  <TableHead>رحلة</TableHead>
+                  <TableHead>المبلغ</TableHead>
+                  <TableHead>الطريقة</TableHead>
+                  <TableHead>المزود</TableHead>
+                  <TableHead>الحالة</TableHead>
+                  <TableHead>التاريخ</TableHead>
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
@@ -169,7 +169,7 @@ export default async function PaymentsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline">
-                        {p.method === "cash" ? "Нал" : "Карта"}
+                        {p.method === "cash" ? "نقدا" : "البطاقة"}
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -188,7 +188,7 @@ export default async function PaymentsPage() {
                         href={`/payments/${p.id}`}
                         className="text-primary hover:underline text-sm"
                       >
-                        Детали
+                        التفاصيل
                       </Link>
                     </TableCell>
                   </TableRow>

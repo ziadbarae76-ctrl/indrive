@@ -38,7 +38,7 @@ export default function SettingsPage() {
       setLanguage(data.default_language);
       setCurrency(data.default_currency);
     } catch (err) {
-      setError("Не удалось загрузить настройки");
+      setError("فشل تحميل الإعدادات");
       console.error(err);
     } finally {
       setLoading(false);
@@ -64,7 +64,7 @@ export default function SettingsPage() {
       setTimeout(() => setSuccess(false), 3000);
       await loadSettings();
     } catch (err) {
-      setError("Не удалось сохранить настройки");
+      setError("فشل حفظ الإعدادات");
       console.error(err);
     } finally {
       setSaving(false);
@@ -74,7 +74,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="p-6">
-        <h1 className="text-2xl font-bold mb-6">Настройки</h1>
+        <h1 className="text-2xl font-bold mb-6">الإعدادات</h1>
         <div className="animate-pulse">
           <div className="h-4 bg-gray-200 rounded w-1/4 mb-4"></div>
           <div className="h-10 bg-gray-200 rounded w-1/2 mb-4"></div>
@@ -87,7 +87,7 @@ export default function SettingsPage() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Настройки</h1>
+      <h1 className="text-2xl font-bold mb-6">الإعدادات</h1>
 
       {error && (
         <div className="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
@@ -97,7 +97,7 @@ export default function SettingsPage() {
 
       {success && (
         <div className="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-          Настройки сохранены!
+          تم حفظ الإعدادات!
         </div>
       )}
 
@@ -105,11 +105,11 @@ export default function SettingsPage() {
         {/* Map Provider Selection */}
         <section className="mb-8 bg-white rounded-lg shadow p-6">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            🗺️ Провайдер карт
+            🗺️ مزود الخرائط
           </h2>
           <p className="text-sm text-gray-600 mb-4">
-            Выберите провайдера карт для мобильных приложений. После изменения
-            пользователям нужно перезапустить приложение.
+            اختر مزود الخرائط لتطبيقات الهاتف. بعد التغيير
+            على المستخدمين إعادة تشغيل التطبيق.
           </p>
 
           <div className="space-y-3">
@@ -125,7 +125,7 @@ export default function SettingsPage() {
               <div className="ml-3">
                 <span className="font-medium">Google Maps</span>
                 <p className="text-sm text-gray-500">
-                  Глобальное покрытие, детальные карты, требуется API ключ
+                  تغطية عالمية، خرائط مفصلة، يتطلب API مفتاح
                 </p>
               </div>
             </label>
@@ -140,9 +140,9 @@ export default function SettingsPage() {
                 className="w-4 h-4 text-blue-600"
               />
               <div className="ml-3">
-                <span className="font-medium">Яндекс Карты</span>
+                <span className="font-medium">خرائط ياندكس</span>
                 <p className="text-sm text-gray-500">
-                  Лучшее покрытие России и СНГ, требуется API ключ
+                  تغطية روسيا ودول الاتحاد، يتطلب API مفتاح
                 </p>
               </div>
             </label>
@@ -152,11 +152,11 @@ export default function SettingsPage() {
         {/* API Keys */}
         <section className="mb-8 bg-white rounded-lg shadow p-6">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            🔑 API ключи
+            🔑 API مفاتيح
           </h2>
           <p className="text-sm text-gray-600 mb-4">
-            Введите API ключи для картографических сервисов. Ключ активного
-            провайдера будет передаваться мобильным приложениям.
+            أدخل API مفاتيح خدمات الخرائط. مفتاح المزود النشط
+            سيتحدّث المزود في تطبيقات الهاتف.
           </p>
 
           <div className="space-y-4">
@@ -164,7 +164,7 @@ export default function SettingsPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Google Maps API Key
                 {mapProvider === "google" && (
-                  <span className="ml-2 text-xs text-green-600">(активен)</span>
+                  <span className="ml-2 text-xs text-green-600">(نشط)</span>
                 )}
               </label>
               <input
@@ -175,7 +175,7 @@ export default function SettingsPage() {
                 className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Получить ключ:{" "}
+                الحصول على المفتاح:{" "}
                 <a
                   href="https://console.cloud.google.com/apis/credentials"
                   target="_blank"
@@ -189,9 +189,9 @@ export default function SettingsPage() {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Яндекс Карты API Key
+                خرائط ياندكس API Key
                 {mapProvider === "yandex" && (
-                  <span className="ml-2 text-xs text-green-600">(активен)</span>
+                  <span className="ml-2 text-xs text-green-600">(نشط)</span>
                 )}
               </label>
               <input
@@ -202,7 +202,7 @@ export default function SettingsPage() {
                 className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Получить ключ:{" "}
+                الحصول على المفتاح:{" "}
                 <a
                   href="https://developer.tech.yandex.ru/"
                   target="_blank"
@@ -219,29 +219,29 @@ export default function SettingsPage() {
         {/* Localization */}
         <section className="mb-8 bg-white rounded-lg shadow p-6">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            🌍 Локализация
+            🌍 اللغة
           </h2>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Язык по умолчанию
+                اللغة الافتراضية
               </label>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
                 className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value="ru">Русский</option>
+                <option value="ru">العربية</option>
                 <option value="en">English</option>
-                <option value="kk">Қазақша</option>
+                <option value="kk">قازاقية</option>
                 <option value="uz">O&apos;zbek</option>
               </select>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Валюта по умолчанию
+                العملة الافتراضية
               </label>
               <select
                 value={currency}
@@ -260,7 +260,7 @@ export default function SettingsPage() {
         {/* Last update info */}
         {settings?.updated_at && (
           <p className="text-sm text-gray-500 mb-4">
-            Последнее обновление:{" "}
+            آخر تحديث:{" "}
             {new Date(settings.updated_at).toLocaleString("ru-RU")}
           </p>
         )}
@@ -271,7 +271,7 @@ export default function SettingsPage() {
           disabled={saving}
           className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
         >
-          {saving ? "Сохранение..." : "Сохранить настройки"}
+          {saving ? "جاري الحفظ..." : "احفظ الإعدادات"}
         </button>
       </form>
     </div>

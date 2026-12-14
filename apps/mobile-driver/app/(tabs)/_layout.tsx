@@ -21,17 +21,17 @@ export default function TabsLayout() {
         headerTitle: "Rydex سائق",
         headerRight: () => (
           <TouchableOpacity onPress={handleLogout} style={{ marginRight: 16 }}>
-            <Text style={{ color: "#16a34a", fontSize: 14 }}>Выйти</Text>
+            <Text style={{ color: "#16a34a", fontSize: 14 }}>خروج</Text>
           </TouchableOpacity>
         ),
         tabBarLabelStyle: { fontSize: 12 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Заявки", tabBarLabel: "Заявки" }} />
-      <Tabs.Screen name="rides" options={{ title: "Мои поездки", tabBarLabel: "Поездки" }} />
-      <Tabs.Screen name="rating" options={{ title: "Рейтинг", tabBarLabel: "⭐ Рейтинг" }} />
-      <Tabs.Screen name="verification" options={{ title: "Верификация", tabBarLabel: "Верификация" }} />
-      <Tabs.Screen name="profile" options={{ title: "Профиль", tabBarLabel: "Профиль" }} />
+      <Tabs.Screen name="index" options={{ title: "الطلبات", tabBarLabel: "الطلبات" }} />
+      <Tabs.Screen name="rides" options={{ title: "رحلاتي", tabBarLabel: "الرحلات" }} />
+      <Tabs.Screen name="rating" options={{ title: "التصنيف", tabBarLabel: "⭐ التصنيف" }} />
+      <Tabs.Screen name="verification" options={{ title: "التوثيق", tabBarLabel: "التوثيق" }} />
+      <Tabs.Screen name="profile" options={{ title: "الملف", tabBarLabel: "الملف" }} />
     </Tabs>
   );
 }

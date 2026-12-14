@@ -41,16 +41,16 @@ export default function ProfileScreen() {
 
   const handleCreateDriverProfile = async () => {
     if (!token || !licenseNumber.trim()) {
-      Alert.alert("Ошибка", "Введите номер прав");
+      Alert.alert("خطأ", "أدخل رقم الرخصة");
       return;
     }
     setLoading(true);
     try {
       await createDriverProfile(token, licenseNumber.trim());
-      Alert.alert("Готово", "Профиль водителя создан. Верификация — заглушка (загрузка документов в следующей версии).");
+      Alert.alert("تم", "تم إنشاء ملف السائق. التوثيق — مؤقت (رفع الوثائق في النسخة القادمة).");
       loadProfile();
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось создать профиль");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل إنشاء الملف");
     } finally {
       setLoading(false);
     }
@@ -59,7 +59,7 @@ export default function ProfileScreen() {
   if (loadingProfile) {
     return (
       <View style={styles.center}>
-        <Text style={styles.muted}>Загрузка...</Text>
+        <Text style={styles.muted}>جاري التحميل...</Text>
       </View>
     );
   }
@@ -70,36 +70,36 @@ export default function ProfileScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Card style={styles.card}>
-        <Text style={styles.sectionTitle}>Профиль водителя</Text>
+        <Text style={styles.sectionTitle}>ملف السائق</Text>
         {hasDriverProfile ? (
           <>
             <View style={styles.row}>
-              <Text style={styles.label}>Статус</Text>
+              <Text style={styles.label}>الحالة</Text>
               <Badge
-                label={verified ? "Верифицирован" : "На проверке"}
+                label={verified ? "موثّق" : "قيد الفحص"}
                 variant={verified ? "success" : "warning"}
               />
             </View>
             {profile?.driver_profile?.license_number ? (
-              <Text style={styles.text}>Права: {profile.driver_profile.license_number}</Text>
+              <Text style={styles.text}>الرخصة: {profile.driver_profile.license_number}</Text>
             ) : null}
-            <Text style={styles.hint}>Загрузка документов (права, фото) — в следующей версии.</Text>
+            <Text style={styles.hint}>رفع الوثائق (الرخصة، الصور) — في النسخة القادمة.</Text>
           </>
         ) : (
           <>
             <Input
-              label="Номер водительского удостоверения"
-              placeholder="Серия и номер"
+              label="رقم رخصة السياقة"
+              placeholder="السلسلة والرقم"
               value={licenseNumber}
               onChangeText={setLicenseNumber}
             />
             <Button
-              title={loading ? "Создание..." : "Создать профиль водителя"}
+              title={loading ? "جاري الإنشاء..." : "إنشاء ملف السائق"}
               onPress={handleCreateDriverProfile}
               variant="primary"
               disabled={loading}
             />
-            <Text style={styles.hint}>После создания профиля станет доступна верификация (загрузка документов).</Text>
+            <Text style={styles.hint}>بعد إنشاء الملف سيتاح التوثيق (رفع الوثائق).</Text>
           </>
         )}
       </Card>

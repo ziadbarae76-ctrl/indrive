@@ -21,7 +21,7 @@ export default function TabsLayout() {
         headerTitle: "Rydex",
         headerRight: () => (
           <TouchableOpacity onPress={handleLogout} style={{ marginRight: 16 }}>
-            <Text style={{ color: "#2563eb", fontSize: 14 }}>Выйти</Text>
+            <Text style={{ color: "#2563eb", fontSize: 14 }}>خروج</Text>
           </TouchableOpacity>
         ),
         tabBarLabelStyle: { fontSize: 12 },
@@ -29,15 +29,15 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: "Главная", tabBarLabel: "Главная" }}
+        options={{ title: "الرئيسية", tabBarLabel: "الرئيسية" }}
       />
       <Tabs.Screen
         name="rides"
-        options={{ title: "Мои поездки", tabBarLabel: "Поездки" }}
+        options={{ title: "رحلاتي", tabBarLabel: "الرحلات" }}
       />
       <Tabs.Screen
         name="payment"
-        options={{ title: "Оплата", tabBarLabel: "Оплата" }}
+        options={{ title: "الدفع", tabBarLabel: "الدفع" }}
       />
     </Tabs>
   );

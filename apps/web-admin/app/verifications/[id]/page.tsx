@@ -29,12 +29,12 @@ export default async function VerificationDetailPage({ params }: PageProps) {
   }
 
   const docTypeLabels: Record<string, string> = {
-    license: "Водительское удостоверение",
-    passport: "Паспорт",
-    vehicle_reg: "СТС",
-    insurance: "ОСАГО",
-    photo: "Фото водителя",
-    vehicle_photo: "Фото автомобиля",
+    license: "رخصة السياقة",
+    passport: "جواز السفر",
+    vehicle_reg: "البطاقة الرمادية",
+    insurance: "التأمين",
+    photo: "صورة السائق",
+    vehicle_photo: "صورة السيارة",
   };
 
   return (
@@ -45,9 +45,9 @@ export default async function VerificationDetailPage({ params }: PageProps) {
             href="/verifications"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            ← Назад к списку
+            ← رجوع للقائمة
           </Link>
-          <h1 className="text-2xl font-bold mt-2">Заявка на верификацию</h1>
+          <h1 className="text-2xl font-bold mt-2">طلب توثيق</h1>
         </div>
         <Badge className={getStatusColor(verification.status)}>
           {getStatusLabel(verification.status)}
@@ -58,21 +58,21 @@ export default async function VerificationDetailPage({ params }: PageProps) {
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Информация о водителе</CardTitle>
+            <CardTitle>معلومات السائق</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="text-sm text-muted-foreground">ID пользователя</p>
+              <p className="text-sm text-muted-foreground">ID مستخدم</p>
               <p className="font-mono text-sm">{verification.user_id}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Номер прав</p>
+              <p className="text-sm text-muted-foreground">رقم الرخصة</p>
               <p className="font-medium">
-                {verification.license_number || "Не указан"}
+                {verification.license_number || "غير محدد"}
               </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Дата подачи</p>
+              <p className="text-sm text-muted-foreground">تاريخ الإرسال</p>
               <p>{formatDate(verification.submitted_at)}</p>
             </div>
           </CardContent>
@@ -80,24 +80,24 @@ export default async function VerificationDetailPage({ params }: PageProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Автомобиль</CardTitle>
+            <CardTitle>السيارة</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="text-sm text-muted-foreground">Модель</p>
+              <p className="text-sm text-muted-foreground">الموديل</p>
               <p className="font-medium">
-                {verification.vehicle_model || "Не указана"}
+                {verification.vehicle_model || "غير محددة"}
               </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Госномер</p>
+              <p className="text-sm text-muted-foreground">رقم اللوحة</p>
               <p className="font-medium">
-                {verification.vehicle_plate || "Не указан"}
+                {verification.vehicle_plate || "غير محدد"}
               </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Год выпуска</p>
-              <p>{verification.vehicle_year || "Не указан"}</p>
+              <p className="text-sm text-muted-foreground">سنة الصنع</p>
+              <p>{verification.vehicle_year || "غير محدد"}</p>
             </div>
           </CardContent>
         </Card>
@@ -106,12 +106,12 @@ export default async function VerificationDetailPage({ params }: PageProps) {
       {/* Documents */}
       <Card>
         <CardHeader>
-          <CardTitle>Загруженные документы</CardTitle>
+          <CardTitle>الوثائق المرفوعة</CardTitle>
         </CardHeader>
         <CardContent>
           {!verification.documents || verification.documents.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Документы не загружены
+              لم تُرفع الوثائق
             </p>
           ) : (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -142,12 +142,12 @@ export default async function VerificationDetailPage({ params }: PageProps) {
                       rel="noopener noreferrer"
                       className="text-primary text-sm hover:underline"
                     >
-                      Открыть документ →
+                      فتح الوثيقة →
                     </a>
                   )}
                   {doc.reject_reason && (
                     <p className="text-xs text-red-600 mt-2">
-                      Причина отказа: {doc.reject_reason}
+                      سبب الرفض: {doc.reject_reason}
                     </p>
                   )}
                 </div>
@@ -161,7 +161,7 @@ export default async function VerificationDetailPage({ params }: PageProps) {
       {verification.status === "pending" && (
         <Card>
           <CardHeader>
-            <CardTitle>Действия</CardTitle>
+            <CardTitle>إجراءات</CardTitle>
           </CardHeader>
           <CardContent>
             <VerificationActions verificationId={verification.id} />
@@ -173,22 +173,22 @@ export default async function VerificationDetailPage({ params }: PageProps) {
       {verification.reviewed_at && (
         <Card>
           <CardHeader>
-            <CardTitle>Результат проверки</CardTitle>
+            <CardTitle>نتيجة الفحص</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             <div>
-              <p className="text-sm text-muted-foreground">Дата проверки</p>
+              <p className="text-sm text-muted-foreground">تاريخ الفحص</p>
               <p>{formatDate(verification.reviewed_at)}</p>
             </div>
             {verification.reviewed_by && (
               <div>
-                <p className="text-sm text-muted-foreground">Проверил</p>
+                <p className="text-sm text-muted-foreground">فحص</p>
                 <p className="font-mono text-sm">{verification.reviewed_by}</p>
               </div>
             )}
             {verification.reject_reason && (
               <div>
-                <p className="text-sm text-muted-foreground">Причина отказа</p>
+                <p className="text-sm text-muted-foreground">سبب الرفض</p>
                 <p className="text-red-600">{verification.reject_reason}</p>
               </div>
             )}

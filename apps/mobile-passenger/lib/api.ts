@@ -158,24 +158,24 @@ export async function updateRideStatus(
 // ============ PAYMENTS ============
 
 export const PAYMENT_PROVIDERS = {
-  cash: "Наличные",
-  tinkoff: "Тинькофф",
-  yoomoney: "ЮMoney",
-  sber: "Сбербанк",
+  cash: "نقدا",
+  tinkoff: "تينكوف",
+  yoomoney: "يMoney",
+  sber: "سبربنك",
 } as const;
 
 export const PAYMENT_METHODS = {
-  cash: "Наличные",
-  card: "Карта",
+  cash: "نقدا",
+  card: "البطاقة",
 } as const;
 
 export const PAYMENT_STATUSES = {
-  pending: "Ожидание",
-  processing: "Обработка",
-  completed: "Оплачено",
-  failed: "Ошибка",
-  cancelled: "Отменён",
-  refunded: "Возврат",
+  pending: "انتظار",
+  processing: "معالجة",
+  completed: "مدفوع",
+  failed: "خطأ",
+  cancelled: "Отمенён",
+  refunded: "إرجاع",
 } as const;
 
 export type PaymentMethod = {

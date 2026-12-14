@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
 
     if (!refreshToken) {
       return NextResponse.json(
-        { error: "Refresh token отсутствует" },
+        { error: "Refresh token مفقود" },
         { status: 401 }
       );
     }
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     if (!res.ok) {
       // Clear invalid cookies
       const response = NextResponse.json(
-        { error: data.error ?? "Сессия истекла" },
+        { error: data.error ?? "انتهت الجلسة" },
         { status: 401 }
       );
       response.cookies.delete("access_token");
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Refresh error:", error);
     return NextResponse.json(
-      { error: "Ошибка обновления токена" },
+      { error: "خطأ تحديث الرمز" },
       { status: 500 }
     );
   }

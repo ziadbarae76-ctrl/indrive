@@ -270,18 +270,18 @@ export async function deleteDocument(token: string, docId: string): Promise<void
 }
 
 export const DOC_TYPES = {
-  license: "Водительское удостоверение",
-  passport: "Паспорт",
-  vehicle_reg: "СТС",
-  insurance: "ОСАГО",
-  photo: "Фото водителя",
-  vehicle_photo: "Фото автомобиля",
+  license: "رخصة السياقة",
+  passport: "جواز السفر",
+  vehicle_reg: "البطاقة الرمادية",
+  insurance: "التأمين",
+  photo: "صورة السائق",
+  vehicle_photo: "صورة السيارة",
 } as const;
 
 export const VERIFICATION_STATUSES = {
-  pending: "На проверке",
-  approved: "Одобрено",
-  rejected: "Отклонено",
+  pending: "قيد الفحص",
+  approved: "موافق عليه",
+  rejected: "مرفوض",
 } as const;
 
 // ============ GEOLOCATION ============
@@ -402,17 +402,17 @@ export async function getRatingTags(
 }
 
 export const TAG_LABELS: Record<string, string> = {
-  polite: "Вежливый",
-  clean_car: "Чистая машина",
-  safe_driving: "Безопасное вождение",
-  fast: "Быстрая поездка",
-  good_music: "Хорошая музыка",
-  comfortable: "Комфортно",
-  on_time: "Вовремя",
-  professional: "Профессиональный",
-  friendly: "Дружелюбный",
-  respectful: "Уважительный",
-  clean: "Аккуратный",
+  polite: "مهذب",
+  clean_car: "سيارة نظيفة",
+  safe_driving: "قيادة آمنة",
+  fast: "رحلة سريعة",
+  good_music: "موسيقى جميلة",
+  comfortable: "مريح",
+  on_time: "في الوقت",
+  professional: "محترف",
+  friendly: "ودود",
+  respectful: "محترم",
+  clean: "مرتب",
 };
 
 // ============ MAP SETTINGS ============

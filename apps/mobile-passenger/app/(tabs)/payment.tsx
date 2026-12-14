@@ -65,22 +65,22 @@ export default function PaymentScreen() {
         }))
       );
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось установить метод по умолчанию");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل تعيين الطريقة الافتراضية");
     }
   };
 
   const handleDelete = async (methodId: string) => {
-    Alert.alert("Удалить карту?", "Карта будет удалена из вашего аккаунта", [
-      { text: "Отмена", style: "cancel" },
+    Alert.alert("حذف البطاقة؟", "ستُحذف البطاقة من حسابك", [
+      { text: "Отمена", style: "cancel" },
       {
-        text: "Удалить",
+        text: "حذف",
         style: "destructive",
         onPress: async () => {
           try {
             await deletePaymentMethod(token!, methodId);
             setMethods((prev) => prev.filter((m) => m.id !== methodId));
           } catch (e) {
-            Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось удалить карту");
+            Alert.alert("خطأ", e instanceof Error ? e.message : "فشل حذف البطاقة");
           }
         },
       },
@@ -104,7 +104,7 @@ export default function PaymentScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#2563eb" />
-        <Text style={styles.muted}>Загрузка...</Text>
+        <Text style={styles.muted}>جاري التحميل...</Text>
       </View>
     );
   }
@@ -115,11 +115,11 @@ export default function PaymentScreen() {
       contentContainerStyle={styles.content}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
-      <Text style={styles.title}>Способы оплаты</Text>
+      <Text style={styles.title}>طرق الدفع</Text>
 
       {/* Available providers */}
       <Card style={styles.card}>
-        <Text style={styles.sectionTitle}>Доступные способы</Text>
+        <Text style={styles.sectionTitle}>الطرق المتاحة</Text>
         <View style={styles.providersRow}>
           {providers.map((p) => (
             <View key={p} style={styles.providerChip}>
@@ -138,20 +138,20 @@ export default function PaymentScreen() {
             <Text style={styles.iconText}>💵</Text>
           </View>
           <View style={styles.methodInfo}>
-            <Text style={styles.methodTitle}>Наличные</Text>
-            <Text style={styles.methodSubtitle}>Оплата водителю</Text>
+            <Text style={styles.methodTitle}>نقدا</Text>
+            <Text style={styles.methodSubtitle}>الدفع للسائق</Text>
           </View>
-          <Badge label="Всегда" variant="success" />
+          <Badge label="دائما" variant="success" />
         </View>
       </Card>
 
       {/* Saved cards */}
-      <Text style={styles.sectionHeader}>Сохранённые карты</Text>
+      <Text style={styles.sectionHeader}>البطاقات المحفوظة</Text>
 
       {methods.length === 0 ? (
         <Card style={styles.card}>
           <Text style={styles.emptyText}>
-            У вас пока нет сохранённых карт. Карта будет сохранена автоматически при первой онлайн-оплате.
+            لا بطاقات محفوظة بعد. ستُحفظ البطاقة تلقائيا عند أول دفع إلكتروني.
           </Text>
         </Card>
       ) : (
@@ -171,7 +171,7 @@ export default function PaymentScreen() {
                   {PAYMENT_PROVIDERS[method.provider as keyof typeof PAYMENT_PROVIDERS] || method.provider}
                 </Text>
               </View>
-              {method.is_default && <Badge label="По умолчанию" variant="primary" />}
+              {method.is_default && <Badge label="افتراضي" variant="primary" />}
             </View>
 
             <View style={styles.cardActions}>
@@ -180,14 +180,14 @@ export default function PaymentScreen() {
                   style={styles.actionBtn}
                   onPress={() => handleSetDefault(method.id)}
                 >
-                  <Text style={styles.actionBtnText}>Сделать основной</Text>
+                  <Text style={styles.actionBtnText}>اجعلها الأساسية</Text>
                 </TouchableOpacity>
               )}
               <TouchableOpacity
                 style={[styles.actionBtn, styles.deleteActionBtn]}
                 onPress={() => handleDelete(method.id)}
               >
-                <Text style={styles.deleteActionText}>Удалить</Text>
+                <Text style={styles.deleteActionText}>حذف</Text>
               </TouchableOpacity>
             </View>
           </Card>
@@ -196,10 +196,10 @@ export default function PaymentScreen() {
 
       {/* Info */}
       <Card style={[styles.card, styles.infoCard]}>
-        <Text style={styles.infoTitle}>ℹ️ Как добавить карту</Text>
+        <Text style={styles.infoTitle}>ℹ️ كيفية إضافة بطاقة</Text>
         <Text style={styles.infoText}>
-          При создании поездки выберите "Оплата картой" и отметьте "Сохранить карту для будущих платежей".
-          После успешной оплаты карта появится в этом списке.
+          عند إنشاء الرحلة اختر "الدفع بالبطاقة" وميّز "احفظ البطاقة للمدفوعات القادمة".
+          بعد الدفع الناجح ستظهر البطاقة في هذه القائمة.
         </Text>
       </Card>
     </ScrollView>

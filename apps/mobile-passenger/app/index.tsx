@@ -18,7 +18,7 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     setError("");
     if (!email.trim() || !password) {
-      setError("Введите email и пароль");
+      setError("أدخل email وكلمة السر");
       return;
     }
     setLoading(true);
@@ -26,7 +26,7 @@ export default function LoginScreen() {
       await login(email.trim(), password);
       router.replace("/(tabs)");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ошибка входа");
+      setError(e instanceof Error ? e.message : "خطأ في الدخول");
     } finally {
       setLoading(false);
     }
@@ -39,7 +39,7 @@ export default function LoginScreen() {
     >
       <View style={styles.header}>
         <Text style={styles.title}>Rydex</Text>
-        <Text style={styles.subtitle}>Пассажир</Text>
+        <Text style={styles.subtitle}>راكب</Text>
       </View>
 
       <Card style={styles.card}>
@@ -52,7 +52,7 @@ export default function LoginScreen() {
           autoCapitalize="none"
         />
         <Input
-          label="Пароль"
+          label="كلمة السر"
           placeholder="••••••••"
           value={password}
           onChangeText={setPassword}
@@ -60,13 +60,13 @@ export default function LoginScreen() {
         />
         {error ? <Text style={styles.errorText}>{error}</Text> : null}
         <Button
-          title={loading ? "Вход..." : "Войти"}
+          title={loading ? "جاري الدخول..." : "تسجيل الدخول"}
           onPress={handleLogin}
           variant="primary"
           disabled={loading}
         />
         <Button
-          title="Регистрация"
+          title="التسجيل"
           onPress={() => router.push("/register")}
           variant="outline"
           style={styles.registerBtn}

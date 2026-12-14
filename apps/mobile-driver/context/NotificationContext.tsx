@@ -53,7 +53,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
         <View style={styles.modalOverlay}>
           <View style={styles.alertCard}>
             <Text style={styles.alertIcon}>🚗</Text>
-            <Text style={styles.alertTitle}>Новая заявка!</Text>
+            <Text style={styles.alertTitle}>طلب جديد!</Text>
             
             {newRideAlert?.from_address && (
               <Text style={styles.alertAddress}>
@@ -71,13 +71,13 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
                 style={[styles.alertBtn, styles.dismissBtn]}
                 onPress={dismissNewRideAlert}
               >
-                <Text style={styles.dismissBtnText}>Пропустить</Text>
+                <Text style={styles.dismissBtnText}>تخطي</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.alertBtn, styles.acceptBtn]}
                 onPress={acceptNewRide}
               >
-                <Text style={styles.acceptBtnText}>Сделать ставку</Text>
+                <Text style={styles.acceptBtnText}>قدّم عرضا</Text>
               </TouchableOpacity>
             </View>
           </View>

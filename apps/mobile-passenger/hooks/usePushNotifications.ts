@@ -78,8 +78,8 @@ export function usePushNotifications(token: string | null) {
 
     if (finalStatus !== "granted") {
       Alert.alert(
-        "Уведомления",
-        "Разрешите уведомления, чтобы получать информацию о ставках и статусе поездки"
+        "الإشعارات",
+        "اسمح بالإشعارات لتلقي معلومات العروض وحالة الرحلة"
       );
       return null;
     }

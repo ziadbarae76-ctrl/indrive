@@ -25,12 +25,12 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error ?? "Ошибка авторизации");
+        setError(data.error ?? "خطأ авторمنации");
         return;
       }
 
       if (data.role && data.role !== "admin") {
-        setError("Доступ только для администраторов");
+        setError("الدخول للمدراء فقط");
         // Clear cookies for non-admin
         await fetch("/api/auth/logout", { method: "POST" });
         return;
@@ -39,7 +39,7 @@ export default function LoginPage() {
       router.push("/");
       router.refresh();
     } catch {
-      setError("Сервер недоступен");
+      setError("السيرفر غير متاح");
     } finally {
       setLoading(false);
     }
@@ -51,7 +51,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold text-gray-900">Rydex Admin</h1>
-            <p className="text-sm text-gray-500 mt-1">Войдите в панель управления</p>
+            <p className="text-sm text-gray-500 mt-1">سجّل دخولك للوحة التحكم</p>
           </div>
 
           {error && (
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                Пароль
+                كلمة السر
               </label>
               <input
                 id="password"
@@ -87,7 +87,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                placeholder="Введите пароль"
+                placeholder="أدخل كلمة السر"
                 className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
               />
             </div>
@@ -97,7 +97,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
-              {loading ? "Вход..." : "Войти"}
+              {loading ? "جاري الدخول..." : "تسجيل الدخول"}
             </button>
           </form>
         </div>

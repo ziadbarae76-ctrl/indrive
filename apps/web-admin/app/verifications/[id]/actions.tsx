@@ -33,13 +33,13 @@ export function VerificationActions({
     if (success) {
       router.refresh();
     } else {
-      alert("Ошибка при одобрении");
+      alert("خطأ أثناء الموافقة");
     }
   }
 
   async function handleReject() {
     if (!rejectReason.trim()) {
-      alert("Укажите причину отклонения");
+      alert("حدد سبب الرفض");
       return;
     }
     setLoading(true);
@@ -53,7 +53,7 @@ export function VerificationActions({
     if (success) {
       router.refresh();
     } else {
-      alert("Ошибка при отклонении");
+      alert("خطأ أثناء الرفض");
     }
   }
 
@@ -65,28 +65,28 @@ export function VerificationActions({
           disabled={loading}
           className="bg-green-600 hover:bg-green-700"
         >
-          {loading ? "Обработка..." : "Одобрить"}
+          {loading ? "معالجة..." : "موافقة"}
         </Button>
         <Button
           variant="destructive"
           onClick={() => setShowRejectDialog(true)}
           disabled={loading}
         >
-          Отклонить
+          رفض
         </Button>
       </div>
 
       <Dialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Отклонить заявку</DialogTitle>
+            <DialogTitle>رفض الطلب</DialogTitle>
             <DialogDescription>
-              Укажите причину отклонения заявки на верификацию.
+              حدد سبب رفض طلب التوثيق.
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <Input
-              placeholder="Причина отклонения"
+              placeholder="سبب الرفض"
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
             />
@@ -97,14 +97,14 @@ export function VerificationActions({
               onClick={() => setShowRejectDialog(false)}
               disabled={loading}
             >
-              Отмена
+              Отمена
             </Button>
             <Button
               variant="destructive"
               onClick={handleReject}
               disabled={loading}
             >
-              {loading ? "Обработка..." : "Отклонить"}
+              {loading ? "معالجة..." : "رفض"}
             </Button>
           </DialogFooter>
         </DialogContent>

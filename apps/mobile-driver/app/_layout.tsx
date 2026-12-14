@@ -31,24 +31,24 @@ function RootLayoutNav() {
           name="ride/[id]"
           options={{
             headerShown: true,
-            headerTitle: "Поездка",
-            headerBackTitle: "Назад",
+            headerTitle: "رحلة",
+            headerBackTitle: "رجوع",
           }}
         />
         <Stack.Screen
           name="chat/[rideId]"
           options={{
             headerShown: true,
-            headerTitle: "Чат с пассажиром",
-            headerBackTitle: "Назад",
+            headerTitle: "محادثة مع الراكب",
+            headerBackTitle: "رجوع",
           }}
         />
         <Stack.Screen
           name="rate/[rideId]"
           options={{
             headerShown: true,
-            headerTitle: "Оценка поездки",
-            headerBackTitle: "Назад",
+            headerTitle: "تقييم الرحلة",
+            headerBackTitle: "رجوع",
           }}
         />
       </Stack>

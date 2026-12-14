@@ -6,12 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { fetchRides } from "@/lib/api";
 
 const statusLabel: Record<string, string> = {
-  requested: "Ожидает ставок",
-  bidding: "Ставки",
-  matched: "Водитель найден",
-  in_progress: "В пути",
-  completed: "Завершена",
-  cancelled: "Отменена",
+  requested: "في انتظار العروض",
+  bidding: "العروض",
+  matched: "تم إيجاد السائق",
+  in_progress: "في الطريق",
+  completed: "مكتملة",
+  cancelled: "Отمенена",
 };
 
 export default async function RidesPage() {
@@ -24,19 +24,14 @@ export default async function RidesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Поездки</h1>
+      <h1 className="text-2xl font-bold">الرحلات</h1>
 
       <Card>
         <CardHeader>
-          <CardTitle>Список поездок</CardTitle>
+          <CardTitle>قائمة الرحلات</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Данные из Ride API (до 100 записей). В продакшене добавьте пагинацию и фильтр по статусу.
-          </p>
-        </CardHeader>
-        <CardContent>
-          {rides.length === 0 ? (
-            <p className="text-muted-foreground py-8 text-center">
-              Нет поездок или сервис недоступен.
+            بيانات من Ride API (إلى 100 записей). في الإنتاج أضف ترقيما وفلترة حسب الحالة."text-muted-foreground py-8 text-center">
+              لا رحلات أو الخدمة غير متوفرة.
             </p>
           ) : (
             <div className="overflow-x-auto">
@@ -44,11 +39,11 @@ export default async function RidesPage() {
                 <thead>
                   <tr className="border-b border-border">
                     <th className="text-left py-3 px-2">ID</th>
-                    <th className="text-left py-3 px-2">Статус</th>
-                    <th className="text-left py-3 px-2">Откуда</th>
-                    <th className="text-left py-3 px-2">Куда</th>
-                    <th className="text-left py-3 px-2">Цена</th>
-                    <th className="text-left py-3 px-2">Создана</th>
+                    <th className="text-left py-3 px-2">الحالة</th>
+                    <th className="text-left py-3 px-2">من</th>
+                    <th className="text-left py-3 px-2">إلى</th>
+                    <th className="text-left py-3 px-2">السعر</th>
+                    <th className="text-left py-3 px-2">تم الإنشاء</th>
                   </tr>
                 </thead>
                 <tbody>

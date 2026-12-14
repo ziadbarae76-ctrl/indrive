@@ -32,12 +32,12 @@ export function RefundActions({ paymentId, amount }: RefundActionsProps) {
     const parsedAmount = parseFloat(refundAmount);
     
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
-      setError("Укажите корректную сумму");
+      setError("حدد مبلغا صحيحا");
       return;
     }
     
     if (parsedAmount > amount) {
-      setError("Сумма возврата не может превышать сумму платежа");
+      setError("مبلغ الإرجاع لا يمكن أن يتجاوز مبلغ الدفعة");
       return;
     }
 
@@ -49,7 +49,7 @@ export function RefundActions({ paymentId, amount }: RefundActionsProps) {
       setShowDialog(false);
       router.refresh();
     } else {
-      setError(result.error ?? "Ошибка при возврате");
+      setError(result.error ?? "خطأ أثناء الإرجاع");
     }
   }
 
@@ -57,40 +57,40 @@ export function RefundActions({ paymentId, amount }: RefundActionsProps) {
     <>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          Вы можете оформить полный или частичный возврат средств.
+          يمكنك إجراء إرجاع كلي أو جزئي للمبلغ.
         </p>
         <Button onClick={() => setShowDialog(true)} variant="destructive">
-          Оформить возврат
+          إجراء إرجاع
         </Button>
       </div>
 
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Возврат средств</DialogTitle>
+            <DialogTitle>إرجاع المبالغ</DialogTitle>
             <DialogDescription>
-              Максимальная сумма возврата: {formatCurrency(amount)}
+              أقصى مبلغ للإرجاع: {formatCurrency(amount)}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm font-medium">Сумма возврата</label>
+              <label className="text-sm font-medium">مبلغ الإرجاع</label>
               <Input
                 type="number"
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
-                placeholder="Сумма"
+                placeholder="المبلغ"
                 min={0}
                 max={amount}
                 step={0.01}
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Причина (опционально)</label>
+              <label className="text-sm font-medium">السبب (اختياري)</label>
               <Input
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Причина возврата"
+                placeholder="سبب الإرجاع"
               />
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}
@@ -101,14 +101,14 @@ export function RefundActions({ paymentId, amount }: RefundActionsProps) {
               onClick={() => setShowDialog(false)}
               disabled={loading}
             >
-              Отмена
+              Отمена
             </Button>
             <Button
               variant="destructive"
               onClick={handleRefund}
               disabled={loading}
             >
-              {loading ? "Обработка..." : "Вернуть средства"}
+              {loading ? "معالجة..." : "إرجاع المبلغ"}
             </Button>
           </DialogFooter>
         </DialogContent>

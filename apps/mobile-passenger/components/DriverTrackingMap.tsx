@@ -96,13 +96,13 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
         />
         <Text style={styles.statusText}>
           {!isConnected
-            ? "Подключение..."
+            ? "جاري الاتصال..."
             : isDriverOnline
-              ? "Водитель на связи"
-              : "Ожидание водителя..."}
+              ? "السائق في اتصال"
+              : "في انتظار السائق..."}
         </Text>
         {driverLocation && driverLocation.speed && (
-          <Text style={styles.speedText}>{driverLocation.speed} км/ч</Text>
+          <Text style={styles.speedText}>{driverLocation.speed} كم/س</Text>
         )}
       </View>
 
@@ -123,7 +123,7 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
         {/* Pickup marker */}
         <Marker
           coordinate={{ latitude: from.lat, longitude: from.lng }}
-          title="Откуда"
+          title="من"
           description={from.address}
           pinColor="#16a34a"
         />
@@ -131,7 +131,7 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
         {/* Destination marker */}
         <Marker
           coordinate={{ latitude: to.lat, longitude: to.lng }}
-          title="Куда"
+          title="إلى"
           description={to.address}
           pinColor="#dc2626"
         />
@@ -143,7 +143,7 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
               latitude: driverLocation.lat,
               longitude: driverLocation.lng,
             }}
-            title="Водитель"
+            title="سائق"
             rotation={getDriverRotation(driverLocation.heading)}
             anchor={{ x: 0.5, y: 0.5 }}
           >
@@ -181,7 +181,7 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
       {!isConnected && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#2563eb" />
-          <Text style={styles.loadingText}>Подключение к трекингу...</Text>
+          <Text style={styles.loadingText}>جاري الاتصال بالتتبع...</Text>
         </View>
       )}
 
@@ -203,9 +203,9 @@ export function DriverTrackingMap({ rideId, passengerId, isActive, from, to }: P
           <View style={styles.driverCardRow}>
             <Text style={styles.driverCardIcon}>🚗</Text>
             <View style={styles.driverCardInfo}>
-              <Text style={styles.driverCardTitle}>Водитель в пути</Text>
+              <Text style={styles.driverCardTitle}>السائق في الطريق</Text>
               <Text style={styles.driverCardSubtitle}>
-                Последнее обновление:{" "}
+                آخر تحديث:{" "}
                 {new Date(driverLocation.timestamp).toLocaleTimeString("ru-RU", {
                   hour: "2-digit",
                   minute: "2-digit",

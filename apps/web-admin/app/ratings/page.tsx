@@ -46,8 +46,8 @@ export default function RatingsPage() {
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Отзывы и рейтинги</h1>
-        <p className="text-gray-500 mt-1">Все оценки пользователей</p>
+        <h1 className="text-2xl font-bold text-gray-900">التقييمات والتصنيفات</h1>
+        <p className="text-gray-500 mt-1">كل تقييمات المستخدمين</p>
       </div>
 
       {error && (
@@ -66,19 +66,19 @@ export default function RatingsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Дата</TableHead>
-                  <TableHead>Оценка</TableHead>
-                  <TableHead>Роль</TableHead>
-                  <TableHead>Теги</TableHead>
-                  <TableHead>Комментарий</TableHead>
-                  <TableHead>Поездка</TableHead>
+                  <TableHead>التاريخ</TableHead>
+                  <TableHead>التقييم</TableHead>
+                  <TableHead>الدور</TableHead>
+                  <TableHead>الوسوم</TableHead>
+                  <TableHead>تعليق</TableHead>
+                  <TableHead>رحلة</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {ratings.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={6} className="text-center py-8 text-gray-500">
-                      Отзывов пока нет
+                      لا تقييمات بعد
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -103,7 +103,7 @@ export default function RatingsPage() {
                               : "bg-blue-100 text-blue-800"
                           }`}
                         >
-                          {rating.role === "driver" ? "Водитель" : "Пассажир"}
+                          {rating.role === "driver" ? "سائق" : "راكب"}
                         </span>
                       </TableCell>
                       <TableCell>
@@ -132,7 +132,7 @@ export default function RatingsPage() {
                           onClick={() => router.push(`/rides/${rating.ride_id}`)}
                           className="text-blue-600 hover:text-blue-800 text-sm font-medium"
                         >
-                          Открыть
+                          فتح
                         </button>
                       </TableCell>
                     </TableRow>
@@ -146,7 +146,7 @@ export default function RatingsPage() {
           {totalPages > 1 && (
             <div className="mt-4 flex items-center justify-between">
               <p className="text-sm text-gray-500">
-                Показано {page * limit + 1}–{Math.min((page + 1) * limit, total)} из{" "}
+                معروض {page * limit + 1}–{Math.min((page + 1) * limit, total)} من{" "}
                 {total}
               </p>
               <div className="flex gap-2">
@@ -155,7 +155,7 @@ export default function RatingsPage() {
                   disabled={page === 0}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  ← Назад
+                  ← رجوع
                 </button>
                 <span className="px-3 py-1 text-sm text-gray-600">
                   {page + 1} / {totalPages}
@@ -165,7 +165,7 @@ export default function RatingsPage() {
                   disabled={page >= totalPages - 1}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Вперёд →
+                  التالي →
                 </button>
               </div>
             </div>
@@ -174,23 +174,23 @@ export default function RatingsPage() {
           {/* Stats summary */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="bg-white p-4 rounded-lg shadow">
-              <p className="text-sm text-gray-500">Всего отзывов</p>
+              <p className="text-sm text-gray-500">مجموع التقييمات</p>
               <p className="text-2xl font-bold text-gray-900">{total}</p>
             </div>
             <div className="bg-white p-4 rounded-lg shadow">
-              <p className="text-sm text-gray-500">Отзывы водителей</p>
+              <p className="text-sm text-gray-500">تقييمات السائقين</p>
               <p className="text-2xl font-bold text-green-600">
                 {ratings.filter((r) => r.role === "driver").length}
               </p>
             </div>
             <div className="bg-white p-4 rounded-lg shadow">
-              <p className="text-sm text-gray-500">Отзывы пассажиров</p>
+              <p className="text-sm text-gray-500">تقييمات الركاب</p>
               <p className="text-2xl font-bold text-blue-600">
                 {ratings.filter((r) => r.role === "passenger").length}
               </p>
             </div>
             <div className="bg-white p-4 rounded-lg shadow">
-              <p className="text-sm text-gray-500">Средняя оценка</p>
+              <p className="text-sm text-gray-500">متوسط التقييم</p>
               <p className="text-2xl font-bold text-yellow-600">
                 {ratings.length > 0
                   ? (

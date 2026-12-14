@@ -23,8 +23,8 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const PROMO_TYPE_LABELS: Record<string, string> = {
-  percent: "Процент",
-  fixed: "Фикс. сумма",
+  percent: "نسبة",
+  fixed: "مبلغ ثابت",
 };
 
 export default function PromosPage() {
@@ -86,7 +86,7 @@ export default function PromosPage() {
       });
       loadPromos();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Ошибка создания");
+      alert(err instanceof Error ? err.message : "خطأ في الإنشاء");
     } finally {
       setSaving(false);
     }
@@ -115,7 +115,7 @@ export default function PromosPage() {
       setEditingPromo(null);
       loadPromos();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Ошибка обновления");
+      alert(err instanceof Error ? err.message : "خطأ في التحديث");
     } finally {
       setSaving(false);
     }
@@ -126,17 +126,17 @@ export default function PromosPage() {
       await updatePromo(promo.id, { is_active: !promo.is_active });
       loadPromos();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Ошибка");
+      alert(err instanceof Error ? err.message : "خطأ");
     }
   };
 
   const handleDelete = async (promo: Promo) => {
-    if (!confirm(`Удалить промокод "${promo.code}"?`)) return;
+    if (!confirm(`حذف كود العرض "${promo.code}"?`)) return;
     try {
       await deletePromo(promo.id);
       loadPromos();
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Ошибка удаления");
+      alert(err instanceof Error ? err.message : "خطأ في الحذف");
     }
   };
 
@@ -152,18 +152,18 @@ export default function PromosPage() {
   };
 
   const getPromoStatus = (promo: Promo) => {
-    if (!promo.is_active) return { label: "Неактивен", color: "bg-gray-100 text-gray-600" };
-    if (isExpired(promo)) return { label: "Истёк", color: "bg-red-100 text-red-600" };
-    if (isUsageLimitReached(promo)) return { label: "Исчерпан", color: "bg-orange-100 text-orange-600" };
-    return { label: "Активен", color: "bg-green-100 text-green-600" };
+    if (!promo.is_active) return { label: "غير نشط", color: "bg-gray-100 text-gray-600" };
+    if (isExpired(promo)) return { label: "منتهي", color: "bg-red-100 text-red-600" };
+    if (isUsageLimitReached(promo)) return { label: "مستنفد", color: "bg-orange-100 text-orange-600" };
+    return { label: "نشط", color: "bg-green-100 text-green-600" };
   };
 
   return (
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-bold">Промокоды</h1>
-          <p className="text-gray-500 mt-1">Всего: {total}</p>
+          <h1 className="text-2xl font-bold">أكواد العرض</h1>
+          <p className="text-gray-500 mt-1">المجموع: {total}</p>
         </div>
         <div className="flex items-center gap-4">
           <label className="flex items-center gap-2 text-sm">
@@ -176,13 +176,13 @@ export default function PromosPage() {
               }}
               className="rounded border-gray-300"
             />
-            Только активные
+            النشطة فقط
           </label>
           <button
             onClick={() => setShowCreateDialog(true)}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
           >
-            + Создать промокод
+            + إنشاء كود عرض
           </button>
         </div>
       </div>
@@ -192,21 +192,21 @@ export default function PromosPage() {
       )}
 
       {loading ? (
-        <div className="text-center py-12">Загрузка...</div>
+        <div className="text-center py-12">جاري التحميل...</div>
       ) : promos.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">Промокоды не найдены</div>
+        <div className="text-center py-12 text-gray-500">لا أكواد عرض</div>
       ) : (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Код</TableHead>
-              <TableHead>Описание</TableHead>
-              <TableHead>Тип</TableHead>
-              <TableHead>Скидка</TableHead>
-              <TableHead>Мин. заказ</TableHead>
-              <TableHead>Использований</TableHead>
-              <TableHead>Статус</TableHead>
-              <TableHead>Действия</TableHead>
+              <TableHead>الكود</TableHead>
+              <TableHead>الوصف</TableHead>
+              <TableHead>النوع</TableHead>
+              <TableHead>خصم</TableHead>
+              <TableHead>أدنى طلب</TableHead>
+              <TableHead>استخدامات</TableHead>
+              <TableHead>الحالة</TableHead>
+              <TableHead>إجراءات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -227,7 +227,7 @@ export default function PromosPage() {
                       : formatCurrency(promo.value)}
                     {promo.max_discount > 0 && promo.type === "percent" && (
                       <span className="text-xs text-gray-500 block">
-                        макс. {formatCurrency(promo.max_discount)}
+                        أقصى {formatCurrency(promo.max_discount)}
                       </span>
                     )}
                   </TableCell>
@@ -243,7 +243,7 @@ export default function PromosPage() {
                     )}
                     {promo.per_user_limit > 0 && (
                       <span className="text-xs text-gray-400 block">
-                        ({promo.per_user_limit} на юзера)
+                        ({promo.per_user_limit} للمستخدم)
                       </span>
                     )}
                   </TableCell>
@@ -253,7 +253,7 @@ export default function PromosPage() {
                     </span>
                     {promo.expires_at && !promo.expires_at.startsWith("0001") && (
                       <span className="text-xs text-gray-400 block mt-1">
-                        до {formatDate(promo.expires_at)}
+                        إلى {formatDate(promo.expires_at)}
                       </span>
                     )}
                   </TableCell>
@@ -263,7 +263,7 @@ export default function PromosPage() {
                         onClick={() => handleEdit(promo)}
                         className="text-blue-600 hover:text-blue-800 text-sm"
                       >
-                        Редактировать
+                        تعديل
                       </button>
                       <button
                         onClick={() => handleToggleActive(promo)}
@@ -273,13 +273,13 @@ export default function PromosPage() {
                             : "text-green-600 hover:text-green-800"
                         }`}
                       >
-                        {promo.is_active ? "Деактивировать" : "Активировать"}
+                        {promo.is_active ? "تعطيل" : "تفعيل"}
                       </button>
                       <button
                         onClick={() => handleDelete(promo)}
                         className="text-red-600 hover:text-red-800 text-sm"
                       >
-                        Удалить
+                        حذف
                       </button>
                     </div>
                   </TableCell>
@@ -298,7 +298,7 @@ export default function PromosPage() {
             disabled={page === 0}
             className="px-3 py-1 border rounded disabled:opacity-50"
           >
-            Назад
+            رجوع
           </button>
           <span className="px-3 py-1">
             {page + 1} / {totalPages}
@@ -308,7 +308,7 @@ export default function PromosPage() {
             disabled={page >= totalPages - 1}
             className="px-3 py-1 border rounded disabled:opacity-50"
           >
-            Далее
+            التالي
           </button>
         </div>
       )}
@@ -317,7 +317,7 @@ export default function PromosPage() {
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Создать промокод</DialogTitle>
+            <DialogTitle>إنشاء كود عرض</DialogTitle>
           </DialogHeader>
           <PromoForm
             data={formData}
@@ -329,14 +329,14 @@ export default function PromosPage() {
               onClick={() => setShowCreateDialog(false)}
               className="px-4 py-2 border rounded-lg hover:bg-gray-50"
             >
-              Отмена
+              Отمена
             </button>
             <button
               onClick={handleCreate}
               disabled={saving || !formData.code}
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
             >
-              {saving ? "Создание..." : "Создать"}
+              {saving ? "جاري الإنشاء..." : "إنشاء"}
             </button>
           </div>
         </DialogContent>
@@ -346,7 +346,7 @@ export default function PromosPage() {
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Редактировать: {editingPromo?.code}</DialogTitle>
+            <DialogTitle>تعديل: {editingPromo?.code}</DialogTitle>
           </DialogHeader>
           <PromoForm
             data={formData}
@@ -357,14 +357,14 @@ export default function PromosPage() {
               onClick={() => setShowEditDialog(false)}
               className="px-4 py-2 border rounded-lg hover:bg-gray-50"
             >
-              Отмена
+              Отمена
             </button>
             <button
               onClick={handleUpdate}
               disabled={saving}
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
             >
-              {saving ? "Сохранение..." : "Сохранить"}
+              {saving ? "جاري الحفظ..." : "حفظ"}
             </button>
           </div>
         </DialogContent>
@@ -387,7 +387,7 @@ function PromoForm({
     <div className="space-y-4">
       {isNew && (
         <div>
-          <label className="block text-sm font-medium mb-1">Код промокода</label>
+          <label className="block text-sm font-medium mb-1">كود العرض</label>
           <Input
             value={data.code ?? ""}
             onChange={(e) => onChange({ ...data, code: e.target.value.toUpperCase() })}
@@ -397,28 +397,28 @@ function PromoForm({
         </div>
       )}
       <div>
-        <label className="block text-sm font-medium mb-1">Описание</label>
+        <label className="block text-sm font-medium mb-1">الوصف</label>
         <Input
           value={data.description ?? ""}
           onChange={(e) => onChange({ ...data, description: e.target.value })}
-          placeholder="Скидка 10% на первую поездку"
+          placeholder="خصم 10٪ على الرحلة الأولى"
         />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Тип скидки</label>
+          <label className="block text-sm font-medium mb-1">نوع الخصم</label>
           <select
             value={data.type ?? "percent"}
             onChange={(e) => onChange({ ...data, type: e.target.value as "percent" | "fixed" })}
             className="w-full px-3 py-2 border rounded-lg"
           >
-            <option value="percent">Процент (%)</option>
-            <option value="fixed">Фиксированная сумма (₽)</option>
+            <option value="percent">نسبة (%)</option>
+            <option value="fixed">مبلغ ثابت (₽)</option>
           </select>
         </div>
         <div>
           <label className="block text-sm font-medium mb-1">
-            Значение {data.type === "percent" ? "(%)" : "(₽)"}
+            القيمة {data.type === "percent" ? "(%)" : "(₽)"}
           </label>
           <Input
             type="number"
@@ -431,54 +431,54 @@ function PromoForm({
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Мин. сумма заказа (₽)</label>
+          <label className="block text-sm font-medium mb-1">أدنى مبلغ طلب (₽)</label>
           <Input
             type="number"
             value={data.min_order_value ?? 0}
             onChange={(e) => onChange({ ...data, min_order_value: Number(e.target.value) })}
             min={0}
           />
-          <p className="text-xs text-gray-500 mt-1">0 = без ограничений</p>
+          <p className="text-xs text-gray-500 mt-1">0 = بدون قيود</p>
         </div>
         {data.type === "percent" && (
           <div>
-            <label className="block text-sm font-medium mb-1">Макс. скидка (₽)</label>
+            <label className="block text-sm font-medium mb-1">أقصى خصم (₽)</label>
             <Input
               type="number"
               value={data.max_discount ?? 0}
               onChange={(e) => onChange({ ...data, max_discount: Number(e.target.value) })}
               min={0}
             />
-            <p className="text-xs text-gray-500 mt-1">0 = без ограничений</p>
+            <p className="text-xs text-gray-500 mt-1">0 = بدون قيود</p>
           </div>
         )}
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Лимит использований</label>
+          <label className="block text-sm font-medium mb-1">حد الاستخدامات</label>
           <Input
             type="number"
             value={data.usage_limit ?? 0}
             onChange={(e) => onChange({ ...data, usage_limit: Number(e.target.value) })}
             min={0}
           />
-          <p className="text-xs text-gray-500 mt-1">0 = безлимитно</p>
+          <p className="text-xs text-gray-500 mt-1">0 = غير محدود</p>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">На 1 пользователя</label>
+          <label className="block text-sm font-medium mb-1">لكل مستخدم واحد</label>
           <Input
             type="number"
             value={data.per_user_limit ?? 0}
             onChange={(e) => onChange({ ...data, per_user_limit: Number(e.target.value) })}
             min={0}
           />
-          <p className="text-xs text-gray-500 mt-1">0 = безлимитно</p>
+          <p className="text-xs text-gray-500 mt-1">0 = غير محدود</p>
         </div>
       </div>
       {isNew && (
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Начало действия</label>
+            <label className="block text-sm font-medium mb-1">بداية الصلاحية</label>
             <Input
               type="datetime-local"
               value={data.starts_at ? data.starts_at.slice(0, 16) : ""}
@@ -486,7 +486,7 @@ function PromoForm({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Окончание действия</label>
+            <label className="block text-sm font-medium mb-1">نهاية الصلاحية</label>
             <Input
               type="datetime-local"
               value={data.expires_at ? data.expires_at.slice(0, 16) : ""}

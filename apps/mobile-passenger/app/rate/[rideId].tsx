@@ -69,7 +69,7 @@ export default function RateScreen() {
 
   const handleSubmit = async () => {
     if (score === 0) {
-      Alert.alert("Ошибка", "Пожалуйста, выберите оценку");
+      Alert.alert("خطأ", "اختر تقييما من فضلك");
       return;
     }
 
@@ -84,20 +84,20 @@ export default function RateScreen() {
         comment.trim() || undefined,
         selectedTags.length > 0 ? selectedTags : undefined
       );
-      Alert.alert("Спасибо!", "Ваша оценка отправлена", [
+      Alert.alert("شكرا!", "تم إرسال تقييمك", [
         { text: "OK", onPress: () => router.back() },
       ]);
     } catch (e) {
-      Alert.alert("Ошибка", e instanceof Error ? e.message : "Не удалось отправить оценку");
+      Alert.alert("خطأ", e instanceof Error ? e.message : "فشل إرسال التقييم");
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleSkip = () => {
-    Alert.alert("Пропустить оценку?", "Вы можете оценить поездку позже.", [
-      { text: "Отмена", style: "cancel" },
-      { text: "Пропустить", onPress: () => router.back() },
+    Alert.alert("تخطي التقييم؟", "Вы مожете оценить поездку позже.", [
+      { text: "Отمена", style: "cancel" },
+      { text: "تخطي", onPress: () => router.back() },
     ]);
   };
 
@@ -105,7 +105,7 @@ export default function RateScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#2563eb" />
-        <Text style={styles.loadingText}>Загрузка...</Text>
+        <Text style={styles.loadingText}>جاري التحميل...</Text>
       </View>
     );
   }
@@ -114,9 +114,9 @@ export default function RateScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.title}>Как прошла поездка?</Text>
+        <Text style={styles.title}>كيف كانت الرحلة؟</Text>
         {ride?.driver_id && (
-          <Text style={styles.subtitle}>Оцените вашего водителя</Text>
+          <Text style={styles.subtitle}>قيّم سائقك</Text>
         )}
       </View>
 
@@ -136,12 +136,12 @@ export default function RateScreen() {
           ))}
         </View>
         <Text style={styles.scoreLabel}>
-          {score === 0 && "Нажмите на звезду"}
-          {score === 1 && "Очень плохо"}
-          {score === 2 && "Плохо"}
-          {score === 3 && "Нормально"}
-          {score === 4 && "Хорошо"}
-          {score === 5 && "Отлично!"}
+          {score === 0 && "اضغط على النجمة"}
+          {score === 1 && "Оسень плохо"}
+          {score === 2 && "سيء"}
+          {score === 3 && "عادي"}
+          {score === 4 && "جيد"}
+          {score === 5 && "ممتاز!"}
         </Text>
       </Card>
 
@@ -149,7 +149,7 @@ export default function RateScreen() {
       {score > 0 && availableTags.length > 0 && (
         <Card style={styles.card}>
           <Text style={styles.sectionTitle}>
-            {score >= 4 ? "Что понравилось?" : "Что было не так?"}
+            {score >= 4 ? "ما أعجبك؟" : "ما الخلل؟"}
           </Text>
           <View style={styles.tagsContainer}>
             {availableTags.map((tag) => (
@@ -178,10 +178,10 @@ export default function RateScreen() {
       {/* Comment */}
       {score > 0 && (
         <Card style={styles.card}>
-          <Text style={styles.sectionTitle}>Комментарий (необязательно)</Text>
+          <Text style={styles.sectionTitle}>تعليق (اختياري)</Text>
           <TextInput
             style={styles.commentInput}
-            placeholder="Расскажите подробнее..."
+            placeholder="أخبرنا أكثر..."
             placeholderTextColor="#94a3b8"
             value={comment}
             onChangeText={setComment}
@@ -194,13 +194,13 @@ export default function RateScreen() {
       {/* Actions */}
       <View style={styles.actions}>
         <Button
-          title={submitting ? "Отправка..." : "Отправить оценку"}
+          title={submitting ? "جاري الإرسال..." : "إرسال التقييم"}
           onPress={handleSubmit}
           variant="primary"
           disabled={score === 0 || submitting}
         />
         <TouchableOpacity style={styles.skipButton} onPress={handleSkip}>
-          <Text style={styles.skipText}>Пропустить</Text>
+          <Text style={styles.skipText}>تخطي</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

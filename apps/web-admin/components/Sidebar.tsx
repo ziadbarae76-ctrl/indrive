@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 
 const nav = [
-  { href: "/", label: "Дашборд", icon: "📊" },
-  { href: "/rides", label: "Поездки", icon: "🚗" },
-  { href: "/users", label: "Пользователи", icon: "👥" },
-  { href: "/verifications", label: "Верификация", icon: "✅" },
-  { href: "/payments", label: "Платежи", icon: "💳" },
-  { href: "/promos", label: "Промокоды", icon: "🎟️" },
-  { href: "/ratings", label: "Отзывы", icon: "⭐" },
-  { href: "/settings", label: "Настройки", icon: "⚙️" },
+  { href: "/", label: "نعملوحة القيادة", icon: "📊" },
+  { href: "/rides", label: "الرحلات", icon: "🚗" },
+  { href: "/users", label: "المستخدمون", icon: "👥" },
+  { href: "/verifications", label: "التوثيق", icon: "✅" },
+  { href: "/payments", label: "المدفوعات", icon: "💳" },
+  { href: "/promos", label: "أكواد العرض", icon: "🎟️" },
+  { href: "/ratings", label: "التقييمات", icon: "⭐" },
+  { href: "/settings", label: "الإعدادات", icon: "⚙️" },
 ];
 
 export function Sidebar() {
@@ -62,7 +62,7 @@ export function Sidebar() {
           className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:bg-red-50 transition-colors disabled:opacity-50"
         >
           <span>🚪</span>
-          {loggingOut ? "Выход..." : "Выйти"}
+          {loggingOut ? "جاري الخروج..." : "خروج"}
         </button>
         <p className="text-xs text-muted-foreground">
           API: {process.env.NEXT_PUBLIC_RIDE_API_URL ? "connected" : "localhost"}

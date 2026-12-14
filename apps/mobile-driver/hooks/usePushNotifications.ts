@@ -79,8 +79,8 @@ export function usePushNotifications(token: string | null, isOnline: boolean) {
 
     if (finalStatus !== "granted") {
       Alert.alert(
-        "Уведомления",
-        "Разрешите уведомления, чтобы получать информацию о новых заявках"
+        "الإشعارات",
+        "اسمح بالإشعارات لتلقي معلومات الطلبات الجديدة"
       );
       return null;
     }
@@ -167,7 +167,7 @@ export function usePushNotifications(token: string | null, isOnline: boolean) {
     if (Platform.OS === "android") {
       // High priority channel for new rides
       Notifications.setNotificationChannelAsync("rides", {
-        name: "Новые заявки",
+        name: "طلبات جديدة",
         importance: Notifications.AndroidImportance.HIGH,
         vibrationPattern: [0, 500, 200, 500],
         lightColor: "#16a34a",

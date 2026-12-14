@@ -9,12 +9,12 @@ import { useAuth } from "../../context/AuthContext";
 import { listMyRides, type Ride } from "../../lib/api";
 
 const statusLabel: Record<string, string> = {
-  requested: "Ожидает ставок",
-  bidding: "Ставки",
-  matched: "Водитель найден",
-  in_progress: "В пути",
-  completed: "Завершена",
-  cancelled: "Отменена",
+  requested: "في انتظار العروض",
+  bidding: "العروض",
+  matched: "تم إيجاد السائق",
+  in_progress: "في الطريق",
+  completed: "مكتملة",
+  cancelled: "Отمенена",
 };
 
 export default function RidesScreen() {
@@ -70,7 +70,7 @@ export default function RidesScreen() {
   return (
     <View style={styles.container}>
       {rides.length === 0 && !loading ? (
-        <Text style={styles.empty}>Нет поездок. Создайте заявку на главной.</Text>
+        <Text style={styles.empty}>لا رحلات. أنشئ طلبا من الرئيسية.</Text>
       ) : (
         <FlatList
           data={rides}
