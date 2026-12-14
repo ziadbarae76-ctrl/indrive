@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Login error:", error);
     return NextResponse.json(
-      { error: "خطأ авторمنации" },
+      { error: "خطأ في المصادقة" },
       { status: 500 }
     );
   }

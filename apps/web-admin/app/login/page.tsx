@@ -25,7 +25,7 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error ?? "خطأ авторمنации");
+        setError(data.error ?? "خطأ في المصادقة");
         return;
       }
 

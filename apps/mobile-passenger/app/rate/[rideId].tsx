@@ -95,7 +95,7 @@ export default function RateScreen() {
   };
 
   const handleSkip = () => {
-    Alert.alert("تخطي التقييم؟", "Вы مожете оценить поездку позже.", [
+    Alert.alert("تخطي التقييم؟", "يمكنك تقييم الرحلة لاحقا.", [
       { text: "Отمена", style: "cancel" },
       { text: "تخطي", onPress: () => router.back() },
     ]);
@@ -137,7 +137,7 @@ export default function RateScreen() {
         </View>
         <Text style={styles.scoreLabel}>
           {score === 0 && "اضغط على النجمة"}
-          {score === 1 && "Оسень плохо"}
+          {score === 1 && "سيء جدا"}
           {score === 2 && "سيء"}
           {score === 3 && "عادي"}
           {score === 4 && "جيد"}

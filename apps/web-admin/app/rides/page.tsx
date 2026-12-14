@@ -30,7 +30,8 @@ export default async function RidesPage() {
         <CardHeader>
           <CardTitle>قائمة الرحلات</CardTitle>
           <p className="text-sm text-muted-foreground">
-            بيانات من Ride API (إلى 100 записей). في الإنتاج أضف ترقيما وفلترة حسب الحالة."text-muted-foreground py-8 text-center">
+            بيانات من Ride API (إلى 100 سجلا). في الإنتاج أضف ترقيما وفلترة حسب الحالة.</p>
+          <p className="text-muted-foreground py-8 text-center">
               لا رحلات أو الخدمة غير متوفرة.
             </p>
           ) : (
