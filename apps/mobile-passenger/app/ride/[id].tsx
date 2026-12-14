@@ -43,7 +43,7 @@ const statusLabel: Record<string, string> = {
   matched: "تم إيجاد السائق",
   in_progress: "في الطريق",
   completed: "مكتملة",
-  cancelled: "Отمенена",
+  cancelled: "ملغاة",
 };
 
 export default function RideDetailScreen() {
@@ -112,7 +112,7 @@ export default function RideDetailScreen() {
   const handleAcceptBid = (bidId: string) => {
     if (!token || !id) return;
     Alert.alert("قبول العرض؟", "أكّد اختيار السائق", [
-      { text: "Отمена", style: "cancel" },
+      { text: "إلغاء", style: "cancel" },
       {
         text: "قبول",
         onPress: async () => {
@@ -130,7 +130,7 @@ export default function RideDetailScreen() {
 
   const handleStatus = (status: "in_progress" | "completed" | "cancelled") => {
     if (!token || !id) return;
-    const labels = { in_progress: "ابدأ الرحلة", completed: "إنهاء", cancelled: "Отمенить" };
+    const labels = { in_progress: "ابدأ الرحلة", completed: "إنهاء", cancelled: "إلغاء" };
     Alert.alert(labels[status], "تأكيد؟", [
       { text: "لا", style: "cancel" },
       {
@@ -514,7 +514,7 @@ export default function RideDetailScreen() {
               </>
             ) : null}
             <Button
-              title="Отمенить"
+              title="إلغاء"
               onPress={() => handleStatus("cancelled")}
               variant="outline"
               style={styles.actionBtn}

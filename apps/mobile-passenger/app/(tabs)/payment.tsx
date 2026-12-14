@@ -71,7 +71,7 @@ export default function PaymentScreen() {
 
   const handleDelete = async (methodId: string) => {
     Alert.alert("حذف البطاقة؟", "ستُحذف البطاقة من حسابك", [
-      { text: "Отمена", style: "cancel" },
+      { text: "إلغاء", style: "cancel" },
       {
         text: "حذف",
         style: "destructive",

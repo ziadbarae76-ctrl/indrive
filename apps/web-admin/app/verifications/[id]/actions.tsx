@@ -97,7 +97,7 @@ export function VerificationActions({
               onClick={() => setShowRejectDialog(false)}
               disabled={loading}
             >
-              Отمена
+              إلغاء
             </Button>
             <Button
               variant="destructive"

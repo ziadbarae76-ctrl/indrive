@@ -553,7 +553,7 @@ export function getStatusLabel(status: string): string {
     approved: "موافق عليه",
     failed: "خطأ",
     rejected: "مرفوض",
-    cancelled: "Отمенён",
+    cancelled: "ملغى",
     refunded: "إرجاع",
     in_progress: "قيد التنفيذ",
     matched: "معيّن",

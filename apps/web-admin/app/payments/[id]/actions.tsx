@@ -101,7 +101,7 @@ export function RefundActions({ paymentId, amount }: RefundActionsProps) {
               onClick={() => setShowDialog(false)}
               disabled={loading}
             >
-              Отمена
+              إلغاء
             </Button>
             <Button
               variant="destructive"

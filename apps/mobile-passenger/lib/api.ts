@@ -174,7 +174,7 @@ export const PAYMENT_STATUSES = {
   processing: "معالجة",
   completed: "مدفوع",
   failed: "خطأ",
-  cancelled: "Отمенён",
+  cancelled: "ملغى",
   refunded: "إرجاع",
 } as const;
 

@@ -96,7 +96,7 @@ export default function RateScreen() {
 
   const handleSkip = () => {
     Alert.alert("تخطي التقييم؟", "يمكنك تقييم الرحلة لاحقا.", [
-      { text: "Отمена", style: "cancel" },
+      { text: "إلغاء", style: "cancel" },
       { text: "تخطي", onPress: () => router.back() },
     ]);
   };

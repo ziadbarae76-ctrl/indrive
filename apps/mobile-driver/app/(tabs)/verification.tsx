@@ -136,7 +136,7 @@ export default function VerificationScreen() {
 
   const handleDelete = async (docId: string) => {
     Alert.alert("حذف الوثيقة؟", "هذا الإجراء لا يمكن التراجع عنه", [
-      { text: "Отمена", style: "cancel" },
+      { text: "إلغاء", style: "cancel" },
       {
         text: "حذف",
         style: "destructive",

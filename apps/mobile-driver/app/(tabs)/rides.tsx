@@ -19,7 +19,7 @@ const statusLabel: Record<string, string> = {
   matched: "الراكب قبل",
   in_progress: "في الطريق",
   completed: "مكتملة",
-  cancelled: "Отمенена",
+  cancelled: "ملغاة",
 };
 
 export default function MyRidesScreen() {

@@ -329,7 +329,7 @@ export default function PromosPage() {
               onClick={() => setShowCreateDialog(false)}
               className="px-4 py-2 border rounded-lg hover:bg-gray-50"
             >
-              Отمена
+              إلغاء
             </button>
             <button
               onClick={handleCreate}
@@ -357,7 +357,7 @@ export default function PromosPage() {
               onClick={() => setShowEditDialog(false)}
               className="px-4 py-2 border rounded-lg hover:bg-gray-50"
             >
-              Отمена
+              إلغاء
             </button>
             <button
               onClick={handleUpdate}

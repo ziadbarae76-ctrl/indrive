@@ -133,7 +133,7 @@ export function RideMap({ from, to, onFromChange, onToChange, token }: Props) {
             اضغط على الخريطة لاختيار {selectionMode === "from" ? "نقطة الانطلاق" : "نقطة الوصول"}
           </Text>
           <TouchableOpacity onPress={() => setSelectionMode(null)}>
-            <Text style={styles.cancelText}>Отمена</Text>
+            <Text style={styles.cancelText}>إلغاء</Text>
           </TouchableOpacity>
         </View>
       )}

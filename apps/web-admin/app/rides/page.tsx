@@ -11,7 +11,7 @@ const statusLabel: Record<string, string> = {
   matched: "تم إيجاد السائق",
   in_progress: "في الطريق",
   completed: "مكتملة",
-  cancelled: "Отمенена",
+  cancelled: "ملغاة",
 };
 
 export default async function RidesPage() {
