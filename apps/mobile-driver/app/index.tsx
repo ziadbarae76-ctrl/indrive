@@ -38,7 +38,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>RideHail v0.1</Text>
+        <Text style={styles.title}>Rydex Driver</Text>
         <Text style={styles.subtitle}>Водитель</Text>
       </View>
 

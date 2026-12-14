@@ -1,5 +1,5 @@
 /**
- * Login screen — RideHail v0.1 Passenger
+ * Login screen — Rydex Passenger
  */
 import { useState } from "react";
 import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, Alert } from "react-native";
@@ -38,7 +38,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>RideHail v0.1</Text>
+        <Text style={styles.title}>Rydex</Text>
         <Text style={styles.subtitle}>Пассажир</Text>
       </View>
 

@@ -176,7 +176,7 @@ export function usePushNotifications(token: string | null, isOnline: boolean) {
       
       // Default channel
       Notifications.setNotificationChannelAsync("default", {
-        name: "RideHail Driver",
+        name: "Rydex Driver",
         importance: Notifications.AndroidImportance.DEFAULT,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: "#2563eb",

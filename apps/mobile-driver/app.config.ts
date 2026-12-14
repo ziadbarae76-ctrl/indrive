@@ -4,33 +4,33 @@ const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY ?? "";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "RideHail Driver",
-  slug: "ridehail-driver",
+  name: "Rydex Driver",
+  slug: "rydex-driver",
   version: "0.1.0",
   orientation: "portrait",
-  scheme: "ridehail-driver",
+  scheme: "rydex-driver",
   userInterfaceStyle: "automatic",
   newArchEnabled: false,
   assetBundlePatterns: ["**/*"],
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.ridehail.driver",
+    bundleIdentifier: "com.rydex.driver",
     config: {
       googleMapsApiKey: GOOGLE_MAPS_API_KEY,
     },
     infoPlist: {
       NSLocationWhenInUseUsageDescription:
-        "Приложению нужен доступ к геолокации для отображения вашей позиции на карте",
+        "يحتاج التطبيق إلى الموقع لعرض موقعك على الخريطة",
       NSLocationAlwaysAndWhenInUseUsageDescription:
-        "Приложению нужен доступ к геолокации для передачи позиции пассажиру во время поездки",
+        "يحتاج التطبيق إلى الموقع لنقل موقعك للراكب خلال الرحلة",
       NSCameraUsageDescription:
-        "Приложению нужен доступ к камере для загрузки документов верификации",
+        "يحتاج التطبيق إلى الكاميرا لتحميل وثائق التوثيق",
       NSPhotoLibraryUsageDescription:
-        "Приложению нужен доступ к фото для загрузки документов верификации",
+        "يحتاج التطبيق إلى الصور لتحميل وثائق التوثيق",
     },
   },
   android: {
-    package: "com.ridehail.driver",
+    package: "com.rydex.driver",
     config: {
       googleMaps: {
         apiKey: GOOGLE_MAPS_API_KEY,
@@ -53,7 +53,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "expo-location",
       {
         locationAlwaysAndWhenInUsePermission:
-          "Приложению нужен доступ к геолокации для передачи позиции пассажиру",
+          "يحتاج التطبيق إلى الموقع لنقل موقعك للراكب",
         isAndroidBackgroundLocationEnabled: true,
       },
     ],
@@ -61,9 +61,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "expo-image-picker",
       {
         photosPermission:
-          "Приложению нужен доступ к фото для загрузки документов",
+          "يحتاج التطبيق إلى الصور لتحميل الوثائق",
         cameraPermission:
-          "Приложению нужен доступ к камере для загрузки документов",
+          "يحتاج التطبيق إلى الكاميرا لتحميل الوثائق",
       },
     ],
     "expo-notifications",

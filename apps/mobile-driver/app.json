@@ -1,25 +1,25 @@
 {
   "expo": {
-    "name": "RideHail Driver",
-    "slug": "ridehail-driver",
+    "name": "Rydex Driver",
+    "slug": "rydex-driver",
     "version": "0.1.0",
     "orientation": "portrait",
-    "scheme": "ridehail-driver",
+    "scheme": "rydex-driver",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": false,
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ridehail.driver",
+      "bundleIdentifier": "com.rydex.driver",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Приложению нужен доступ к геолокации для отображения вашей позиции на карте",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Приложению нужен доступ к геолокации для передачи позиции пассажиру во время поездки",
-        "NSCameraUsageDescription": "Приложению нужен доступ к камере для загрузки документов верификации",
-        "NSPhotoLibraryUsageDescription": "Приложению нужен доступ к фото для загрузки документов верификации"
+        "NSLocationWhenInUseUsageDescription": "يحتاج التطبيق إلى الموقع لعرض موقعك على الخريطة",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "يحتاج التطبيق إلى الموقع لنقل موقعك للراكب خلال الرحلة",
+        "NSCameraUsageDescription": "يحتاج التطبيق إلى الكاميرا لتحميل وثائق التوثيق",
+        "NSPhotoLibraryUsageDescription": "يحتاج التطبيق إلى الصور لتحميل وثائق التوثيق"
       }
     },
     "android": {
-      "package": "com.ridehail.driver",
+      "package": "com.rydex.driver",
       "permissions": [
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION",
@@ -36,15 +36,15 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Приложению нужен доступ к геолокации для передачи позиции пассажиру",
+          "locationAlwaysAndWhenInUsePermission": "يحتاج التطبيق إلى الموقع لنقل موقعك للراكب",
           "isAndroidBackgroundLocationEnabled": true
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Приложению нужен доступ к фото для загрузки документов",
-          "cameraPermission": "Приложению нужен доступ к камере для загрузки документов"
+          "photosPermission": "يحتاج التطبيق إلى الصور لتحميل الوثائق",
+          "cameraPermission": "يحتاج التطبيق إلى الكاميرا لتحميل الوثائق"
         }
       ],
       "expo-notifications"

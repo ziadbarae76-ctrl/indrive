@@ -1,4 +1,4 @@
-# RideHail Driver (Expo)
+# Rydex Driver (Expo)
 
 React Native (Expo) driver app — registration (role=driver), profile verification stub, available rides, place bid, my rides, start/complete, navigation stub.
 

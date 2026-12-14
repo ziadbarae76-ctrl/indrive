@@ -35,7 +35,7 @@ export function Sidebar() {
   return (
     <aside className="w-56 border-r border-border bg-muted/30 flex flex-col">
       <div className="p-4 border-b border-border">
-        <h1 className="font-semibold text-lg">RideHail Admin</h1>
+        <h1 className="font-semibold text-lg">Rydex Admin</h1>
         <p className="text-xs text-muted-foreground">v0.2</p>
       </div>
       <nav className="p-2 flex-1 space-y-1">

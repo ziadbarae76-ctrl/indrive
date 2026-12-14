@@ -3,7 +3,7 @@ import "./globals.css";
 import { LayoutShell } from "@/components/LayoutShell";
 
 export const metadata: Metadata = {
-  title: "RideHail Admin",
+  title: "Rydex Admin",
   description: "Admin panel — ride monitoring, users, analytics",
 };
 

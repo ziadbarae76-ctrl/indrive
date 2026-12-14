@@ -50,7 +50,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">RideHail Admin</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Rydex Admin</h1>
             <p className="text-sm text-gray-500 mt-1">Войдите в панель управления</p>
           </div>
 
@@ -103,7 +103,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-4">
-          RideHail Admin Panel v0.2
+          Rydex Admin Panel v0.2
         </p>
       </div>
     </div>

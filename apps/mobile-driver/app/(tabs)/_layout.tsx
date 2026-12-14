@@ -18,7 +18,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: true,
-        headerTitle: "RideHail Водитель",
+        headerTitle: "Rydex سائق",
         headerRight: () => (
           <TouchableOpacity onPress={handleLogout} style={{ marginRight: 16 }}>
             <Text style={{ color: "#16a34a", fontSize: 14 }}>Выйти</Text>

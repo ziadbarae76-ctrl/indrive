@@ -1,4 +1,4 @@
-# RideHail Passenger (Expo)
+# Rydex Passenger (Expo)
 
 React Native (Expo) passenger app — registration, login, ride request, bidding UI, map stub.
 

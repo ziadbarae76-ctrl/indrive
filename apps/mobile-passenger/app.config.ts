@@ -4,22 +4,22 @@ const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY ?? "";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "RideHail Passenger",
-  slug: "ridehail-passenger",
+  name: "Rydex",
+  slug: "rydex-passenger",
   version: "0.1.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
-  scheme: "ridehail",
+  scheme: "rydex",
   userInterfaceStyle: "automatic",
   splash: {
-    image: "./assets/splash.png",
+    image: "./assets/splash-icon.png",
     resizeMode: "contain",
-    backgroundColor: "#2563eb",
+    backgroundColor: "#0B1F4B",
   },
   assetBundlePatterns: ["**/*"],
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.ridehail.passenger",
+    bundleIdentifier: "com.rydex.passenger",
     config: {
       googleMapsApiKey: GOOGLE_MAPS_API_KEY,
     },
@@ -27,9 +27,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
-      backgroundColor: "#2563eb",
+      backgroundColor: "#0B1F4B",
     },
-    package: "com.ridehail.passenger",
+    package: "com.rydex.passenger",
     config: {
       googleMaps: {
         apiKey: GOOGLE_MAPS_API_KEY,

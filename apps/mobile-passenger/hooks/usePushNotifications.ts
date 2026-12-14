@@ -136,7 +136,7 @@ export function usePushNotifications(token: string | null) {
     // Setup Android notification channel
     if (Platform.OS === "android") {
       Notifications.setNotificationChannelAsync("default", {
-        name: "RideHail",
+        name: "Rydex",
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: "#2563eb",

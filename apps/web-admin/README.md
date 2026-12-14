@@ -1,4 +1,4 @@
-# RideHail Admin (Next.js 15)
+# Rydex Admin (Next.js 15)
 
 Admin panel — ride monitoring, user management (stub), analytics basics. App Router, Tailwind, shadcn-style UI.
 
